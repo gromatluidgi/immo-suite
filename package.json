@@ -1,0 +1,45 @@
+{
+  "name": "immo-suite",
+  "private": true,
+  "packageManager": "pnpm@12.15.0",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "dev:bailory": "pnpm --filter @immo/bailory dev",
+    "dev:syndory": "pnpm --filter @immo/syndory dev",
+    "dev:renovory": "pnpm --filter @immo/renovory dev",
+    "build": "turbo run build",
+    "start": "turbo run start",
+    "lint": "biome lint .",
+    "lint:fix": "biome lint --write .",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:watch": "turbo run test --watch",
+    "test:integration": "supabase test db",
+    "test:e2e": "playwright test",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "clean": "turbo run clean && node tooling/scripts/clean.mjs",
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset --local",
+    "db:seed": "supabase db reset --local --seed",
+    "db:generate": "drizzle-kit generate --config drizzle.config.ts",
+    "db:migrate": "supabase migration up --local",
+    "db:studio": "drizzle-kit studio --config drizzle.config.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@playwright/test": "1.58.0",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "drizzle-kit": "0.31.11",
+    "turbo": "2.11.16",
+    "typescript": "5.9.3",
+    "vitest": "5.1.0"
+  }
+}

@@ -1,0 +1,75 @@
+# Agent instructions
+
+## Purpose and products
+
+This repository is the shared foundation for Bailory (French rental property management), Syndory (volunteer condominium management), and Renovory (real-estate acquisition and renovation project management). Product names, URLs, navigation, and colors are centralized in `@immo/core`. Do not implement complete business domains during foundation work.
+
+## Architecture
+
+- pnpm workspace + Turborepo; Next.js App Router applications live in `apps/*`.
+- Shared source packages use the `@immo/*` namespace. Public exports are declared in each package manifest; do not import private package paths.
+- React Server Components are the default. Keep browser state and interactivity in client components.
+- Supabase Auth/SSR owns identity and session cookies. User-scoped database API queries must use the authenticated Supabase client so RLS receives trusted claims.
+- PostgreSQL migrations in `supabase/migrations/` are the only canonical migration history. Drizzle types are for server-side typed queries; generated SQL must be reviewed and committed into the canonical history.
+- The product UIs use `next-intl`, French by default and English as a secondary locale. Shared strings live in `@immo/core/messages`.
+- Dashboard pages are protected in the server layout and sensitive operations must verify authorization again in the server action/route handler.
+
+## Workspace packages
+
+- `@immo/core`: product metadata, navigation, defaults, shared messages.
+- `@immo/config`: lazy, Zod-validated environment access.
+- `@immo/validation`: Zod schemas and safe local redirect validation.
+- `@immo/ui`: shared tokens, shell, theme provider, and UI primitives.
+- `@immo/auth`: Supabase browser/server clients and authorization helpers.
+- `@immo/db`: Drizzle schema and transaction-scoped identity context.
+- `@immo/finance`: Decimal.js utilities for currency and percentage operations.
+- `@immo/typescript-config`: strict shared TypeScript settings.
+
+Do not create empty packages for future integrations. Storage, email, PDF, billing, observability, and testing boundaries belong in documentation until a real use case exists.
+
+## Commands
+
+- `pnpm dev`: run all apps (ports 3000, 3001, 3002).
+- `pnpm dev:bailory|dev:syndory|dev:renovory`: run one app.
+- `pnpm build`, `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`.
+- `pnpm db:start|db:stop|db:reset|db:seed|db:generate|db:migrate|db:studio`; Supabase CLI and Docker are needed for local database commands. Migrations/reset must never target production.
+- `pnpm install --frozen-lockfile` is the CI dependency install. The committed lockfile is required before CI is considered ready.
+
+## Coding conventions
+
+- Keep TypeScript strict, including `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`.
+- Use Zod at every untrusted input boundary. Keep errors generic when provider responses might reveal account existence or internal details.
+- Use explicit types, avoid `any`, `@ts-ignore`, unjustified assertions, and non-null assertions.
+- Keep feature code in vertical slices under `apps/<product>/src/features/<feature>`. Only create folders with code to own.
+- Shared components go into `@immo/ui` only when at least two apps use them.
+- Use semantic CSS tokens, keyboard-operable controls, visible focus, and reduced-motion behavior.
+- Keep UI copy in French and English message catalogs, not in business logic.
+
+## Data and security rules
+
+- Every tenant-owned business row must include an organization ID. Use tenant-aware foreign keys when a row references another tenant-owned row.
+- Never trust an organization ID, role, entitlement, or user ID supplied by the browser. Resolve the current user with Supabase `auth.getUser()`, then check membership and application entitlement server-side.
+- Do not use a Supabase service-role key or a privileged database role for ordinary user requests. The Drizzle wrapper requires a non-superuser, non-BYPASSRLS role and sets a transaction-local identity only after trusted server auth.
+- RLS must cover SELECT, INSERT, UPDATE, and DELETE as applicable. Add tests for cross-organization reads and writes, role escalation, anonymous requests, and the final-owner invariant.
+- Keep credentials in ignored environment files and Vercel environment configuration. Never put secrets in `NEXT_PUBLIC_*`.
+- Do not log passwords, tokens, private file contents, or full financial payloads.
+- Financial calculations use integer minor units or Decimal.js/PostgreSQL numeric values with named rounding. Do not use binary floating-point as the source of truth.
+
+## Database conventions
+
+- Use `core` for identity and tenancy, and product schemas `bailory`, `syndory`, `renovory` for future product data. `billing` is reserved for a future billing integration.
+- Use UUID keys, foreign keys, explicit nullability, unique constraints, indexes, and `timestamptz` for instants.
+- Keep SQL functions SECURITY DEFINER only when necessary; qualify objects, set a safe search path, restrict execution grants, and avoid privilege escalation.
+- Never run production migrations during a Vercel build. Review, test locally, and apply through a controlled Supabase migration workflow.
+
+## Feature definition of done
+
+1. Inspect relevant app, package, and SQL code before editing.
+2. Validate permissions and input on the server.
+3. Add meaningful unit/integration/e2e coverage for behavior changed.
+4. Update both locale catalogs and relevant docs.
+5. Check package boundaries and avoid unrelated refactors.
+6. Run formatting, lint, typecheck, relevant tests, and affected production builds.
+7. Report checks truthfully, including anything blocked or not run.
+
+Use `docs/specs/feature-template.md` before a substantial feature. Never change production data, publish, deploy, or provision paid services without explicit authorization.

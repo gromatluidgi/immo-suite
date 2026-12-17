@@ -1,0 +1,23 @@
+# Contributing
+
+## Before changing code
+
+Read the root `AGENTS.md`, inspect the target app/package and current migration history, and identify whether the work affects server authorization, RLS, or shared UI.
+
+## Development
+
+Use Node.js 24 and pnpm 12.15.0. Run `pnpm install`, then `pnpm dev`. Copy the app-specific `.env.example` for Supabase-backed work. Keep secrets out of source control.
+
+Feature specifications should follow [the template](docs/specs/feature-template.md). Put product-specific vertical slices under `apps/<product>/src/features/<feature>`. Put genuinely reusable code in an existing `@immo/*` package and declare it in the package exports.
+
+## Quality checks
+
+Before a change is ready, run the relevant subset of `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:integration`, `pnpm test:e2e`, and `pnpm build`. Database tests must use an isolated local/test Supabase project.
+
+## Migrations
+
+Create reviewed SQL under `supabase/migrations/`. Do not apply migrations in builds or to production without explicit authorization. See [database migration workflow](docs/development/database-migrations.md).
+
+## Pull requests
+
+Explain user-facing changes, security/tenant implications, migrations, tests run, and environment changes. Keep changes scoped. Do not add a dependency without a concrete feature and compatibility review.

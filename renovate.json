@@ -1,0 +1,10 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "rangeStrategy": "replace",
+  "groupName": "dependencies",
+  "packageRules": [
+    { "matchUpdateTypes": ["major"], "automerge": false },
+    { "matchManagers": ["pnpm"], "groupName": "pnpm catalog dependencies" }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "globalDependencies": [".env", ".env.*", "!**/.env.example"],
+  "globalEnv": ["NODE_ENV", "DEFAULT_LOCALE", "DEFAULT_CURRENCY", "DEFAULT_TIMEZONE"],
+  "tasks": {
+    "dev": { "cache": false, "persistent": true },
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": [".next/**", "!.next/cache/**", "dist/**"],
+      "env": ["NEXT_PUBLIC_*", "SUPABASE_*", "DATABASE_URL", "REGISTRATION_MODE"]
+    },
+    "start": { "dependsOn": ["build"], "cache": false, "persistent": true },
+    "lint": { "dependsOn": ["^lint"] },
+    "typecheck": { "dependsOn": ["^typecheck"] },
+    "test": { "dependsOn": ["^build"] },
+    "test:integration": { "dependsOn": ["^build"], "cache": false },
+    "test:e2e": { "dependsOn": ["build"], "cache": false },
+    "db:generate": { "cache": false, "env": ["DATABASE_URL", "DATABASE_MIGRATION_URL"] },
+    "db:migrate": { "cache": false },
+    "db:seed": { "cache": false },
+    "clean": { "cache": false }
+  }
+}
