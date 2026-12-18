@@ -1,0 +1,123 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "ImmoSuite: Start all (apps + local Supabase)",
+      "dependsOn": [
+        "ImmoSuite: Local Supabase - Start",
+        "ImmoSuite: All apps"
+      ],
+      "dependsOrder": "sequence",
+      "problemMatcher": []
+    },
+    {
+      "label": "ImmoSuite: All apps",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["dev"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "detail": "Starts Bailory (:3000), Syndory (:3001), and Renovory (:3002).",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": false
+      },
+      "runOptions": { "instanceLimit": 1 }
+    },
+    {
+      "label": "ImmoSuite: Bailory",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["dev:bailory"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "detail": "Starts Bailory at http://localhost:3000.",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": false
+      },
+      "runOptions": { "instanceLimit": 1 }
+    },
+    {
+      "label": "ImmoSuite: Syndory",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["dev:syndory"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "detail": "Starts Syndory at http://localhost:3001.",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": false
+      },
+      "runOptions": { "instanceLimit": 1 }
+    },
+    {
+      "label": "ImmoSuite: Renovory",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["dev:renovory"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "detail": "Starts Renovory at http://localhost:3002.",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": false
+      },
+      "runOptions": { "instanceLimit": 1 }
+    },
+    {
+      "label": "ImmoSuite: Local Supabase - Start",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["db:start"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "detail": "Starts the local Supabase services in Docker.",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": false
+      }
+    },
+    {
+      "label": "ImmoSuite: Local Supabase - Stop",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["db:stop"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "detail": "Stops the local Supabase services.",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": false
+      }
+    },
+    {
+      "label": "ImmoSuite: Local Supabase - Reset database",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["db:reset"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "detail": "Destructively resets the local database and reapplies migrations.",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": false
+      }
+    },
+    {
+      "label": "ImmoSuite: Drizzle Studio",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["db:studio"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "detail": "Opens Drizzle Studio; requires DATABASE_MIGRATION_URL.",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": false
+      },
+      "runOptions": { "instanceLimit": 1 }
+    }
+  ]
+}

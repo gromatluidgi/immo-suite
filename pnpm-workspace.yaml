@@ -23,7 +23,19 @@ catalog:
   postgres: 3.4.7
   react: 19.3.0
   react-dom: 19.3.0
+  supabase: 3.7.0
   tailwindcss: 4.3.5
   typescript: 5.9.3
   vitest: 5.1.0
   zod: 4.2.1
+
+minimumReleaseAgeExclude:
+  - "@supabase/cli-darwin-arm64@3.7.0"
+  - "@supabase/cli-darwin-x64@3.7.0"
+  - "@supabase/cli-linux-arm64-musl@3.7.0"
+  - "@supabase/cli-linux-arm64@3.7.0"
+  - "@supabase/cli-linux-x64-musl@3.7.0"
+  - "@supabase/cli-linux-x64@3.7.0"
+  - "@supabase/cli-windows-arm64@3.7.0"
+  - "@supabase/cli-windows-x64@3.7.0"
+  - supabase@3.7.0

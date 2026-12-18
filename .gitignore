@@ -13,6 +13,7 @@ test-results/
 !.env.*.example
 .vercel/
 supabase/.temp/
+supabase/.branches/
 *.log
 next-env.d.ts
 *.tsbuildinfo

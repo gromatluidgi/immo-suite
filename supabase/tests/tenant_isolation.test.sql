@@ -33,13 +33,25 @@ select extensions.throws_ok(
   $$insert into core.memberships(organization_id, user_id, role) values ('20000000-0000-4000-8000-000000000002', '10000000-0000-4000-8000-000000000001', 'member')$$,
   '42501', null, 'a member cannot add themselves to another organization'
 );
+with changed as (
+  update core.organizations
+  set name = 'Tampered'
+  where id = '20000000-0000-4000-8000-000000000002'
+  returning 1
+)
 select extensions.is(
-  (with changed as (update core.organizations set name = 'Tampered' where id = '20000000-0000-4000-8000-000000000002' returning 1) select count(*)::integer from changed),
+  (select count(*)::integer from changed),
   0,
   'a member cannot update another organization'
 );
+with removed as (
+  delete from core.memberships
+  where organization_id = '20000000-0000-4000-8000-000000000002'
+    and user_id = '10000000-0000-4000-8000-000000000002'
+  returning 1
+)
 select extensions.is(
-  (with removed as (delete from core.memberships where organization_id = '20000000-0000-4000-8000-000000000002' and user_id = '10000000-0000-4000-8000-000000000002' returning 1) select count(*)::integer from removed),
+  (select count(*)::integer from removed),
   0,
   'a member cannot delete another organization membership'
 );
