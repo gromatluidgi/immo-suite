@@ -22,6 +22,32 @@
       "runOptions": { "instanceLimit": 1 }
     },
     {
+      "label": "ImmoSuite: Format workspace",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["format"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "detail": "Formats supported source files across the workspace with Biome.",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "ImmoSuite: Lint workspace",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["lint"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "detail": "Runs Biome lint checks across the workspace.",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "ImmoSuite: Format and lint workspace",
+      "dependsOn": ["ImmoSuite: Format workspace", "ImmoSuite: Lint workspace"],
+      "dependsOrder": "sequence",
+      "problemMatcher": []
+    },
+    {
       "label": "ImmoSuite: Bailory",
       "type": "shell",
       "command": "pnpm",

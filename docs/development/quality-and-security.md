@@ -4,12 +4,14 @@
 
 Install dependencies with `pnpm install` to install the Husky hooks.
 
+- VS Code recommends the Biome extension, formats supported files on save, applies safe Biome fixes, sorts imports, and uses the workspace TypeScript SDK. Generated monorepo folders are excluded from search and file watching.
+- Use the `ImmoSuite: Format and lint workspace` task for a whole-workspace pass, or run `pnpm format` and `pnpm lint` in the terminal.
 - `pnpm check` runs formatting, lint, type checks, unit tests, and production builds.
 - `pnpm test:integration` runs pgTAP/RLS checks against the local Supabase database.
 - `pnpm test:e2e` runs Playwright checks against the three local applications.
 - `pnpm security` audits dependency advisories and scans non-ignored repository files for secrets.
 
-The pre-commit hook runs Biome on staged TypeScript, JavaScript, CSS, and JSON files, then Secretlint on staged text files. The commit-msg hook enforces Conventional Commits through commitlint. Scopes are optional; examples include `feat(auth): ...`, `fix(db): ...`, `chore(dev): ...`, and `docs: ...`.
+The pre-commit hook runs Biome formatting and lint checks on staged JavaScript, TypeScript, CSS, and JSON files, including `.mjs` and `.cjs`, then Secretlint on staged text files. The commit-msg hook enforces Conventional Commits through commitlint. Scopes are optional; examples include `feat(auth): ...`, `fix(db): ...`, `chore(dev): ...`, and `docs: ...`.
 
 Hooks provide quick feedback and can be skipped by Git clients. CI repeats the commit-message check for pushes and pull requests, so repository checks do not rely on local hooks alone.
 

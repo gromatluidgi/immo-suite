@@ -12,6 +12,8 @@ Feature specifications should follow [the template](docs/specs/feature-template.
 
 `pnpm install` installs the Husky hooks. Use Conventional Commits (`feat(auth): ...`, `fix(db): ...`, `docs: ...`); commitlint checks every message locally and on pull requests. The pre-commit hook formats/lints staged code with Biome and scans staged text files for secrets with Secretlint. See [quality and security](docs/development/quality-and-security.md).
 
+VS Code recommends the Biome extension and formats supported source files on save, applies safe fixes, sorts imports, and uses the workspace TypeScript version. Run the `ImmoSuite: Format and lint workspace` task from the Command Palette for a repository-wide pass.
+
 ## Quality checks
 
 Follow the [engineering standards](docs/development/engineering-standards.md). Before a change is ready, run the relevant subset of `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`, `pnpm build`, and `pnpm security`. For schema or SQL changes, run `pnpm db:verify` against local Supabase; it destructively resets the local database before reapplying the complete migration history, running schema lint, and executing pgTAP tests. Never use it against shared or production data. Pull request CI runs the unit, database integration, and end-to-end suites, static checks, builds, dependency/secret scans, and GitHub Actions workflow analysis.
