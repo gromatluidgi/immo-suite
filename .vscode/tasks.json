@@ -3,10 +3,7 @@
   "tasks": [
     {
       "label": "ImmoSuite: Start all (apps + local Supabase)",
-      "dependsOn": [
-        "ImmoSuite: Local Supabase - Start",
-        "ImmoSuite: All apps"
-      ],
+      "dependsOn": ["ImmoSuite: Local Supabase - Start", "ImmoSuite: All apps"],
       "dependsOrder": "sequence",
       "problemMatcher": []
     },
@@ -104,6 +101,20 @@
         "panel": "dedicated",
         "focus": false
       }
+    },
+    {
+      "label": "ImmoSuite: Security scan",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["security"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "detail": "Audits dependency advisories and scans repository files for secrets.",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": false
+      },
+      "runOptions": { "instanceLimit": 1 }
     },
     {
       "label": "ImmoSuite: Drizzle Studio",

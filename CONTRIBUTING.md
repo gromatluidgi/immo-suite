@@ -10,9 +10,11 @@ Use Node.js 24 and pnpm 12.15.0. Run `pnpm install`, then `pnpm dev`. Copy the a
 
 Feature specifications should follow [the template](docs/specs/feature-template.md). Put product-specific vertical slices under `apps/<product>/src/features/<feature>`. Put genuinely reusable code in an existing `@immo/*` package and declare it in the package exports.
 
+`pnpm install` installs the Husky hooks. Use Conventional Commits (`feat(auth): ...`, `fix(db): ...`, `docs: ...`); commitlint checks every message locally and on pull requests. The pre-commit hook formats/lints staged code with Biome and scans staged text files for secrets with Secretlint. See [quality and security](docs/development/quality-and-security.md).
+
 ## Quality checks
 
-Before a change is ready, run the relevant subset of `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:integration`, `pnpm test:e2e`, and `pnpm build`. Database tests must use an isolated local/test Supabase project.
+Before a change is ready, run the relevant subset of `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:integration`, `pnpm test:e2e`, `pnpm build`, and `pnpm security`. Database tests must use an isolated local/test Supabase project. Pull request CI runs the unit, integration, and end-to-end suites, static checks, builds, dependency/secret scans, and GitHub Actions workflow analysis.
 
 ## Migrations
 

@@ -32,8 +32,10 @@ Do not create empty packages for future integrations. Storage, email, PDF, billi
 - `pnpm dev`: run all apps (ports 3000, 3001, 3002).
 - `pnpm dev:bailory|dev:syndory|dev:renovory`: run one app.
 - `pnpm build`, `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`.
+- `pnpm security`: audit dependencies and scan repository files for secrets.
 - `pnpm db:start|db:stop|db:reset|db:seed|db:generate|db:migrate|db:studio`; Supabase CLI and Docker are needed for local database commands. Migrations/reset must never target production.
 - `pnpm install --frozen-lockfile` is the CI dependency install. The committed lockfile is required before CI is considered ready.
+- Git commits use Conventional Commits; Husky/commitlint enforce messages and lint-staged runs Biome and Secretlint on staged files.
 
 ## Coding conventions
 

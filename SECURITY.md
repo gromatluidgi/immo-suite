@@ -10,4 +10,6 @@ This project handles identity and may later hold sensitive property and financia
 
 ## Current limitations
 
-The foundation is not a security certification or GDPR compliance claim. Invitation acceptance, rate limiting, malware scanning, production monitoring, retention workflows, and external security review remain future work. Never use production data for local or automated tests.
+The foundation is not a security certification or GDPR compliance claim. Dependency advisory scans, staged/repository secret scans, Conventional Commit checks, and GitHub Actions workflow analysis run locally or in CI. GitHub's repository-level Dependabot/secret-scanning alerts depend on repository settings; CI scans do not replace credential rotation or history cleanup after a leak.
+
+Invitation acceptance, rate limiting, malware scanning, production monitoring, retention workflows, source-level SAST, and external security review remain future work. Never use production data for local or automated tests.

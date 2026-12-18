@@ -31,6 +31,8 @@ For a local Supabase stack, copy the app environment template, set Supabase URL 
 
 `pnpm build`, `pnpm lint`, `pnpm lint:fix`, `pnpm format`, `pnpm format:check`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`, and `pnpm check` are configured. Supabase commands require the Supabase CLI; Drizzle commands require a database URL where noted. See [testing](docs/development/testing.md) and [migrations](docs/development/database-migrations.md).
 
+`pnpm security` audits dependency advisories and scans non-ignored repository files for secrets. Husky enforces Conventional Commits and scans staged files before each commit; see [quality and security](docs/development/quality-and-security.md).
+
 ## Pinned baseline
 
 The manifests pin Next.js 16.5.1, React 19.3.0, Node.js 24, pnpm 12.15.0, Tailwind CSS 4.3.5, Turborepo 2.11.16, Biome 2.6.9, Drizzle ORM 0.45.4, Drizzle Kit 0.31.11, next-intl 4.14.9, Supabase SSR 0.12.7, Vitest 5.1.0, and Playwright 1.58.0. `pnpm-lock.yaml` is generated and present. Formatting, linting, type checking, unit tests, Playwright checks, and all three production builds pass in the setup environment. Supabase migration and RLS tests still require a running local Supabase stack.
