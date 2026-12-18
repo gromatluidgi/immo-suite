@@ -103,6 +103,20 @@
       }
     },
     {
+      "label": "ImmoSuite: Local Supabase - Verify migrations",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["db:verify"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "detail": "Destructively resets only the local database, reapplies migrations, lints the schema, and runs pgTAP tests.",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": false
+      },
+      "runOptions": { "instanceLimit": 1 }
+    },
+    {
       "label": "ImmoSuite: Security scan",
       "type": "shell",
       "command": "pnpm",

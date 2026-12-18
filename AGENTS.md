@@ -33,12 +33,13 @@ Do not create empty packages for future integrations. Storage, email, PDF, billi
 - `pnpm dev:bailory|dev:syndory|dev:renovory`: run one app.
 - `pnpm build`, `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`.
 - `pnpm security`: audit dependencies and scan repository files for secrets.
-- `pnpm db:start|db:stop|db:reset|db:seed|db:generate|db:migrate|db:studio`; Supabase CLI and Docker are needed for local database commands. Migrations/reset must never target production.
+- `pnpm db:start|db:stop|db:reset|db:seed|db:new|db:lint|db:migrations:list|db:migrations:check|db:verify|db:generate|db:migrate|db:studio`; Supabase CLI and Docker are needed for local database commands. Supabase CLI targets the local stack by default; never add a remote target to local workflow commands. `db:verify` resets the local database, reapplies all migrations, lints application schemas, checks migration history, and runs pgTAP tests. Migrations/reset must never target production.
 - `pnpm install --frozen-lockfile` is the CI dependency install. The committed lockfile is required before CI is considered ready.
 - Git commits use Conventional Commits; Husky/commitlint enforce messages and lint-staged runs Biome and Secretlint on staged files.
 
 ## Coding conventions
 
+- Follow the repository's [engineering standards](docs/development/engineering-standards.md) and the target app's `AGENTS.md` before implementation.
 - Keep TypeScript strict, including `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`.
 - Use Zod at every untrusted input boundary. Keep errors generic when provider responses might reveal account existence or internal details.
 - Use explicit types, avoid `any`, `@ts-ignore`, unjustified assertions, and non-null assertions.
@@ -60,8 +61,12 @@ Do not create empty packages for future integrations. Storage, email, PDF, billi
 ## Database conventions
 
 - Use `core` for identity and tenancy, and product schemas `bailory`, `syndory`, `renovory` for future product data. `billing` is reserved for a future billing integration.
+- When adding a PostgreSQL schema, include it in the `db:lint` schema list so CI continues checking all application schemas.
 - Use UUID keys, foreign keys, explicit nullability, unique constraints, indexes, and `timestamptz` for instants.
 - Keep SQL functions SECURITY DEFINER only when necessary; qualify objects, set a safe search path, restrict execution grants, and avoid privilege escalation.
+- Create migrations with `pnpm db:new -- <lower_snake_case_description>`. Once a migration is merged to the canonical branch or applied anywhere persistent, never edit, rename, or delete it; add a forward-only migration. CI rejects changes to migration files that existed at the PR branch point.
+- Use expand/backfill/contract releases for schema changes that must coexist with deployed application versions. Review locks, data volume, defaults, constraints, indexes, grants, and RLS before applying.
+- Run `pnpm db:verify` against the disposable local stack before requesting review of database changes. This command resets local data; never point it at a linked or production project.
 - Never run production migrations during a Vercel build. Review, test locally, and apply through a controlled Supabase migration workflow.
 
 ## Feature definition of done
@@ -71,7 +76,7 @@ Do not create empty packages for future integrations. Storage, email, PDF, billi
 3. Add meaningful unit/integration/e2e coverage for behavior changed.
 4. Update both locale catalogs and relevant docs.
 5. Check package boundaries and avoid unrelated refactors.
-6. Run formatting, lint, typecheck, relevant tests, and affected production builds.
+6. Run formatting, lint, typecheck, relevant tests, affected production builds, and `pnpm db:verify` when database behavior or SQL changes.
 7. Report checks truthfully, including anything blocked or not run.
 
 Use `docs/specs/feature-template.md` before a substantial feature. Never change production data, publish, deploy, or provision paid services without explicit authorization.

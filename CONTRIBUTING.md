@@ -14,11 +14,11 @@ Feature specifications should follow [the template](docs/specs/feature-template.
 
 ## Quality checks
 
-Before a change is ready, run the relevant subset of `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:integration`, `pnpm test:e2e`, `pnpm build`, and `pnpm security`. Database tests must use an isolated local/test Supabase project. Pull request CI runs the unit, integration, and end-to-end suites, static checks, builds, dependency/secret scans, and GitHub Actions workflow analysis.
+Follow the [engineering standards](docs/development/engineering-standards.md). Before a change is ready, run the relevant subset of `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`, `pnpm build`, and `pnpm security`. For schema or SQL changes, run `pnpm db:verify` against local Supabase; it destructively resets the local database before reapplying the complete migration history, running schema lint, and executing pgTAP tests. Never use it against shared or production data. Pull request CI runs the unit, database integration, and end-to-end suites, static checks, builds, dependency/secret scans, and GitHub Actions workflow analysis.
 
 ## Migrations
 
-Create reviewed SQL under `supabase/migrations/`. Do not apply migrations in builds or to production without explicit authorization. See [database migration workflow](docs/development/database-migrations.md).
+Create reviewed SQL under `supabase/migrations/` with `pnpm db:new -- <lower_snake_case_description>`. Never rewrite a migration merged to the canonical branch or applied to a persistent environment; CI rejects edits to migration files already present at the PR branch point. Do not apply migrations in builds or to production without explicit authorization. See [database migration workflow](docs/development/database-migrations.md).
 
 ## Pull requests
 

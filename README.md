@@ -29,7 +29,7 @@ For a local Supabase stack, copy the app environment template, set Supabase URL 
 
 ## Workspace commands
 
-`pnpm build`, `pnpm lint`, `pnpm lint:fix`, `pnpm format`, `pnpm format:check`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`, and `pnpm check` are configured. Supabase commands require the Supabase CLI; Drizzle commands require a database URL where noted. See [testing](docs/development/testing.md) and [migrations](docs/development/database-migrations.md).
+`pnpm build`, `pnpm lint`, `pnpm lint:fix`, `pnpm format`, `pnpm format:check`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`, and `pnpm check` are configured. Supabase commands require the Supabase CLI; Drizzle commands require a database URL where noted. See [engineering standards](docs/development/engineering-standards.md), [testing](docs/development/testing.md), and [migrations](docs/development/database-migrations.md).
 
 `pnpm security` audits dependency advisories and scans non-ignored repository files for secrets. Husky enforces Conventional Commits and scans staged files before each commit; see [quality and security](docs/development/quality-and-security.md).
 

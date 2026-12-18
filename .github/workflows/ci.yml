@@ -30,6 +30,14 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Validate migration files
+        run: pnpm db:migrations:check
+      - name: Reject edits to existing migrations
+        if: github.event_name == 'pull_request' || github.event_name == 'push'
+        env:
+          MIGRATION_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          MIGRATION_HEAD: ${{ github.sha }}
+        run: pnpm db:migrations:check -- "$MIGRATION_BASE" "$MIGRATION_HEAD"
       - run: pnpm format:check
       - run: pnpm lint
       - run: pnpm typecheck
@@ -65,7 +73,7 @@ jobs:
           result=$?
           sed -E '/(key|secret|password|token|jwt|url)/I s/.*/[sensitive local Supabase output redacted]/' "$RUNNER_TEMP/supabase-start.log"
           exit "$result"
-      - run: pnpm test:integration
+      - run: pnpm db:verify
       - name: Stop local Supabase
         if: always()
         run: pnpm db:stop

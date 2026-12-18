@@ -29,10 +29,15 @@
     "clean": "turbo run clean && node tooling/scripts/clean.mjs",
     "db:start": "supabase start",
     "db:stop": "supabase stop",
-    "db:reset": "supabase db reset --local",
-    "db:seed": "supabase db reset --local --seed",
+    "db:reset": "supabase db reset",
+    "db:seed": "supabase db reset --sql-paths ./seed.sql",
+    "db:new": "supabase migration new",
+    "db:lint": "supabase db lint --schema core,public --fail-on error",
+    "db:migrations:list": "supabase migration list",
+    "db:migrations:check": "node tooling/scripts/check-migrations.mjs",
+    "db:verify": "pnpm db:reset && pnpm db:lint && pnpm db:migrations:list && pnpm test:integration",
     "db:generate": "drizzle-kit generate --config drizzle.config.ts",
-    "db:migrate": "supabase migration up --local",
+    "db:migrate": "supabase migration up",
     "db:studio": "drizzle-kit studio --config drizzle.config.ts"
   },
   "devDependencies": {
