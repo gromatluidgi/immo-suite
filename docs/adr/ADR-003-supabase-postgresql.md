@@ -9,4 +9,7 @@ Use Supabase Auth, PostgREST, Storage when introduced, and managed PostgreSQL. S
 
 ## Consequences
 
-This keeps deployment and operations simple while requiring explicit package boundaries, server-side authorization, and careful migration review. Revisit when a concrete product feature demonstrates a need for a new service or integration.
+- Verified Supabase user claims reach PostgreSQL RLS for user-scoped API access.
+- PostgreSQL constraints and migrations remain the relational integrity and schema authority; Supabase services do not replace database review.
+- Local development and database checks require the Supabase CLI and Docker; hosted projects must be isolated by environment.
+- The apps depend on Supabase Auth and PostgREST behavior and should keep provider-specific calls behind shared helpers where practical.

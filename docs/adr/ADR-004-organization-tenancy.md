@@ -9,4 +9,7 @@ A user may belong to multiple organizations. Organization membership and applica
 
 ## Consequences
 
-This keeps deployment and operations simple while requiring explicit package boundaries, server-side authorization, and careful migration review. Revisit when a concrete product feature demonstrates a need for a new service or integration.
+- Organization membership and application entitlement must be checked for each protected operation.
+- Every tenant-owned business record must carry `organization_id` and have tenant-aware constraints and RLS.
+- An active-organization cookie is only a selection hint; it never grants access by itself.
+- Changes to membership, role, or entitlement behavior require SQL/RLS and cross-organization tests.

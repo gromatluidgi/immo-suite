@@ -9,4 +9,7 @@ Keep Supabase SQL migrations as the sole applied history. Drizzle Kit writes dra
 
 ## Consequences
 
-This keeps deployment and operations simple while requiring explicit package boundaries, server-side authorization, and careful migration review. Revisit when a concrete product feature demonstrates a need for a new service or integration.
+- Applied schema changes are reviewed SQL in `supabase/migrations/`; Drizzle drafts are never applied directly.
+- Migrations are forward-only after merge or application to a persistent environment. Corrections use a new migration.
+- Local verification and CI replay the full history, lint application schemas, and run pgTAP tests before changes are merged.
+- RLS, grants, functions, triggers, and custom constraints remain visible in the canonical migration even when Drizzle can describe the table shape.

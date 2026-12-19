@@ -39,7 +39,7 @@ Do not create empty packages for future integrations. Storage, email, PDF, billi
 
 ## Coding conventions
 
-- Follow the repository's [engineering standards](docs/development/engineering-standards.md) and the target app's `AGENTS.md` before implementation.
+- Start with the [documentation index](docs/README.md), follow the repository's [engineering standards](docs/development/engineering-standards.md), and read the target app's `AGENTS.md` before implementation. Consult the installed Next.js guides under `node_modules/next/dist/docs/`, resolved from the target app; pnpm may not expose `next` from the workspace root.
 - Keep TypeScript strict, including `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`.
 - Use Zod at every untrusted input boundary. Keep errors generic when provider responses might reveal account existence or internal details.
 - Use explicit types, avoid `any`, `@ts-ignore`, unjustified assertions, and non-null assertions.
@@ -47,6 +47,15 @@ Do not create empty packages for future integrations. Storage, email, PDF, billi
 - Shared components go into `@immo/ui` only when at least two apps use them.
 - Use semantic CSS tokens, keyboard-operable controls, visible focus, and reduced-motion behavior.
 - Keep UI copy in French and English message catalogs, not in business logic.
+- Search for existing callers and owners before adding files, exports, packages, dependencies, locale keys, or SQL objects. Do not keep dead code, unused dependencies, speculative placeholders, or TODOs without an owned follow-up.
+- Before removing code, search references across routes, package exports, dynamic lookups, translations, tests, and SQL functions/triggers/policies; framework and database entry points may not have ordinary imports.
+
+## Documentation rules
+
+- Update the relevant guide in the same change as behavior, architecture, environment, security, migration, or workflow changes. Keep `docs/README.md` and `docs/architecture/code-map.md` aligned with ownership and entry-point changes.
+- Describe commands and where to find current versions instead of copying volatile versions or claiming checks permanently pass. Source and CI configuration take precedence over prose.
+- Use ADRs to record why a lasting choice exists. When it changes, add a superseding ADR and update current-state guides; preserve accepted ADRs as history.
+- Do not describe a navigation item, empty state, or generic route as a working product capability. Use a feature specification until the implementation exists.
 
 ## Data and security rules
 
@@ -76,7 +85,9 @@ Do not create empty packages for future integrations. Storage, email, PDF, billi
 3. Add meaningful unit/integration/e2e coverage for behavior changed.
 4. Update both locale catalogs and relevant docs.
 5. Check package boundaries and avoid unrelated refactors.
-6. Run formatting, lint, typecheck, relevant tests, affected production builds, and `pnpm db:verify` when database behavior or SQL changes.
-7. Report checks truthfully, including anything blocked or not run.
+6. Remove unused code, exports, dependencies, locale entries, and docs only after checking static and dynamic references.
+7. Update relevant docs and locale catalogs with the behavior change.
+8. Run formatting, lint, typecheck, relevant tests, affected production builds, and `pnpm db:verify` when database behavior or SQL changes.
+9. Report checks truthfully, including anything blocked or not run.
 
 Use `docs/specs/feature-template.md` before a substantial feature. Never change production data, publish, deploy, or provision paid services without explicit authorization.

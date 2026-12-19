@@ -9,4 +9,6 @@ Centralize design tokens, product branding, shell, and genuinely shared primitiv
 
 ## Consequences
 
-This keeps deployment and operations simple while requiring explicit package boundaries, server-side authorization, and careful migration review. Revisit when a concrete product feature demonstrates a need for a new service or integration.
+- Product identity and shared presentation primitives have one reusable owner instead of three divergent implementations.
+- Product-specific workflows remain in each app; a component belongs in `@immo/ui` only when at least two apps use it.
+- Product names, URLs, navigation, and design tokens must be updated through their canonical shared metadata and documented when behavior changes.

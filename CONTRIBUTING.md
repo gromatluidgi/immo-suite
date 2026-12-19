@@ -2,13 +2,15 @@
 
 ## Before changing code
 
-Read the root `AGENTS.md`, inspect the target app/package and current migration history, and identify whether the work affects server authorization, RLS, or shared UI.
+Start with the [documentation index](docs/README.md) and root `AGENTS.md`. Inspect the target app/package instructions, current implementation and tests, then trace whether the work affects server authorization, RLS, localization, or shared UI.
 
 ## Development
 
 Use Node.js 24 and pnpm 12.15.0. Run `pnpm install`, then `pnpm dev`. Copy the app-specific `.env.example` for Supabase-backed work. Keep secrets out of source control.
 
 Feature specifications should follow [the template](docs/specs/feature-template.md). Put product-specific vertical slices under `apps/<product>/src/features/<feature>`. Put genuinely reusable code in an existing `@immo/*` package and declare it in the package exports.
+
+Search for existing callers before adding code, files, dependencies, exports, or locale strings. Before removal, verify references through package exports, Next.js routes, dynamic lookups, SQL functions/triggers/policies, tests, and localization. Biome catches many unused local symbols; it does not certify that whole files, public exports, dependencies, or SQL objects are unused.
 
 `pnpm install` installs the Husky hooks. Use Conventional Commits (`feat(auth): ...`, `fix(db): ...`, `docs: ...`); commitlint checks every message locally and on pull requests. The pre-commit hook formats/lints staged code with Biome and scans staged text files for secrets with Secretlint. See [quality and security](docs/development/quality-and-security.md).
 
@@ -24,4 +26,4 @@ Create reviewed SQL under `supabase/migrations/` with `pnpm db:new -- <lower_sna
 
 ## Pull requests
 
-Explain user-facing changes, security/tenant implications, migrations, tests run, and environment changes. Keep changes scoped. Do not add a dependency without a concrete feature and compatibility review.
+Explain user-facing changes, security/tenant implications, migrations, tests run, and environment changes. Update the relevant documentation in the same PR and remove obsolete docs when behavior is removed. Keep changes scoped. Do not add a dependency without a concrete feature and compatibility review.

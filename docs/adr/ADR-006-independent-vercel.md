@@ -9,4 +9,6 @@ Deploy each app from its app root as an independent Vercel project. Keep shared 
 
 ## Consequences
 
-This keeps deployment and operations simple while requiring explicit package boundaries, server-side authorization, and careful migration review. Revisit when a concrete product feature demonstrates a need for a new service or integration.
+- Each app has separate deployment settings, domains, and environment variables.
+- A Vercel project must retain access to the root workspace manifests and lockfile while using its app directory as the root.
+- Preview and production data/services must be isolated. Database migrations never run as part of a Vercel build.

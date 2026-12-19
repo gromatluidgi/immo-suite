@@ -9,6 +9,7 @@ These standards apply across the monorepo. App-specific `AGENTS.md` files may ad
 - Prefer server components and server-side data access. Keep browser code limited to interactions that need it.
 - Reuse existing dependencies and workspace catalog entries. Pin intentional dependency versions, update `pnpm-lock.yaml`, and explain new runtime dependencies in the pull request.
 - Keep changes narrow, reversible, and readable. Avoid speculative abstractions, hidden global state, and unrelated refactors.
+- Search for an existing owner and caller before adding a helper, component, route, export, package, dependency, translation key, or SQL object. Keep no unused code or placeholder package without a concrete owner and use.
 
 ## TypeScript, inputs, and failures
 
@@ -39,6 +40,8 @@ These standards apply across the monorepo. App-specific `AGENTS.md` files may ad
 - For database changes, run `pnpm db:verify` against local Supabase. It resets the local database before replaying all migrations, linting the schema, and running pgTAP tests.
 - Before review, run the relevant checks from `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`, `pnpm build`, and `pnpm security`.
 - A pull request must describe scope, behavior, security/tenant impact, migrations, environment changes, and checks actually run. Use the repository pull request template.
+- Before removing code, search static and dynamic references, including package exports, framework routes, dynamic module lookup, locale catalogs, CSS, SQL functions/triggers/policies, and tests. Biome catches many unused local symbols, but not every unused file, public export, dependency, or SQL object.
+- Update the task-specific documentation with implementation changes. Keep versions and current test status in source/configuration instead of duplicating them in prose.
 - Keep commit subjects in Conventional Commit format. The local hooks and CI enforce the format.
 
 ## Migration compatibility

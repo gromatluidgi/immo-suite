@@ -14,6 +14,8 @@ e2e/                              Playwright browser checks
 
 Future responsibilities for storage, email, PDF, and test fixtures are documented. Empty placeholder packages are deliberately not included.
 
+The [`documentation index`](docs/README.md) is the starting point for maintainers and Codex. It links the [code map](docs/architecture/code-map.md), task-specific guides, and architecture decisions.
+
 ## Local setup
 
 Requirements: Node.js 24 LTS, pnpm 12.15.0, Git. Docker and the Supabase CLI are needed only for local database/auth services.
@@ -33,9 +35,9 @@ For a local Supabase stack, copy the app environment template, set Supabase URL 
 
 `pnpm security` audits dependency advisories and scans non-ignored repository files for secrets. Husky enforces Conventional Commits and scans staged files before each commit; see [quality and security](docs/development/quality-and-security.md).
 
-## Pinned baseline
+## Tooling and checks
 
-The manifests pin Next.js 16.5.1, React 19.3.0, Node.js 24, pnpm 12.15.0, Tailwind CSS 4.3.5, Turborepo 2.11.16, Biome 2.6.9, Drizzle ORM 0.45.4, Drizzle Kit 0.31.11, next-intl 4.14.9, Supabase SSR 0.12.7, Vitest 5.1.0, and Playwright 1.58.0. `pnpm-lock.yaml` is generated and present. Formatting, linting, type checking, unit tests, Playwright checks, and all three production builds pass in the setup environment. Supabase migration and RLS tests still require a running local Supabase stack.
+The required Node.js and pnpm versions are in the root `package.json`; dependency versions are owned by package manifests and `pnpm-workspace.yaml`, with exact resolutions in `pnpm-lock.yaml`. Avoid copying version numbers into documentation. Run `pnpm check` for formatting, lint, type checking, unit tests, and production builds. Use `pnpm db:verify` for local database replay, schema lint, migration history, and pgTAP checks; it resets the local database. See [testing](docs/development/testing.md) and [quality/security](docs/development/quality-and-security.md) for scope and requirements.
 
 ## Architecture and security
 

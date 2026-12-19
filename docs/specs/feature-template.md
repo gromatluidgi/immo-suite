@@ -8,6 +8,10 @@
 
 <Measurable outcomes>
 
+## Existing implementation to extend
+
+<Relevant apps, packages, routes, shared helpers, tests, and existing behavior. Explain why new code belongs at the proposed boundary.>
+
 ## User stories
 
 - As a <role>, I want <capability> so that <benefit>.

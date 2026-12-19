@@ -9,4 +9,7 @@ Use integer minor units for fixed precision, PostgreSQL numeric/Decimal.js where
 
 ## Consequences
 
-This keeps deployment and operations simple while requiring explicit package boundaries, server-side authorization, and careful migration review. Revisit when a concrete product feature demonstrates a need for a new service or integration.
+- Financial domain values use integer minor units or decimal arithmetic; JavaScript binary floats are not a persisted source of truth.
+- Each calculation states its rounding mode and precision rather than inheriting an implicit display default.
+- Currency formatting happens at the presentation boundary and must not feed back into calculations.
+- Tests must cover representative rounding and safe-range boundaries for financial helpers.

@@ -9,4 +9,7 @@ Use pnpm workspaces for dependency linking and catalogs, with Turborepo for task
 
 ## Consequences
 
-This keeps deployment and operations simple while requiring explicit package boundaries, server-side authorization, and careful migration review. Revisit when a concrete product feature demonstrates a need for a new service or integration.
+- Each product can release independently while sharing workspace dependencies and source packages.
+- Packages need explicit public exports; cross-package private imports and dependency cycles are prohibited.
+- Turborepo may cache deterministic checks and builds, but side-effecting or long-running tasks such as dev servers, migrations, and e2e tests stay uncached.
+- Revisit a service boundary only when a real feature requires independent scaling, ownership, or deployment.
