@@ -10,7 +10,7 @@ Use Node.js 24 and pnpm 12.15.0. Run `pnpm install`, then `pnpm dev`. Copy the a
 
 Feature specifications should follow [the template](docs/specs/feature-template.md). Put product-specific vertical slices under `apps/<product>/src/features/<feature>`. Put genuinely reusable code in an existing `@immo/*` package and declare it in the package exports.
 
-Search for existing callers before adding code, files, dependencies, exports, or locale strings. Before removal, verify references through package exports, Next.js routes, dynamic lookups, SQL functions/triggers/policies, tests, and localization. Biome catches many unused local symbols; it does not certify that whole files, public exports, dependencies, or SQL objects are unused.
+Search for existing callers before adding code, files, dependencies, exports, or locale strings. Before removal, verify references through package exports, Next.js routes, dynamic lookups, SQL functions/triggers/policies, tests, and localization. Biome catches many unused local symbols; the TypeScript configuration is not a whole-repository dead-code scan, and neither check certifies that whole files, public exports, dependencies, or SQL objects are unused.
 
 `pnpm install` installs the Husky hooks. Use Conventional Commits (`feat(auth): ...`, `fix(db): ...`, `docs: ...`); commitlint checks every message locally and on pull requests. The pre-commit hook formats/lints staged code with Biome and scans staged text files for secrets with Secretlint. See [quality and security](docs/development/quality-and-security.md).
 

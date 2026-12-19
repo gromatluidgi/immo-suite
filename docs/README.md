@@ -52,5 +52,5 @@ Do not copy dependency versions or claims that checks “currently pass” into 
 
 - Before adding a component, helper, route, package, dependency, locale key, or SQL object, search the repository for an existing owner and caller with `rg`. Extend the narrowest existing boundary that fits.
 - Before removing code, search imports and exports, route conventions, dynamic lookups, localized keys, SQL calls/triggers/policies, tests, and workspace manifests. Framework entry points and database references may not look like ordinary imports.
-- Biome and TypeScript checks catch many unused imports and local symbols. They do not prove that exported APIs, files, dependencies, CSS, locale messages, or SQL functions are dead; verify those references explicitly and report the evidence in the change.
+- Biome catches many unused imports and local symbols. The TypeScript configuration is not a whole-repository dead-code scan; neither check proves that exported APIs, files, dependencies, CSS, locale messages, or SQL functions are unused. Verify those references explicitly and report the evidence in the change.
 - Do not keep commented-out implementations, unused exports, abandoned files, placeholder packages, or TODOs without an owned follow-up. Future work belongs in a feature specification or ADR until it has a concrete implementation task.
