@@ -8,13 +8,13 @@ ImmoSuite is a pnpm/Turborepo workspace for three French real-estate products: *
 apps/{bailory,syndory,renovory}/  Independent Next.js 16 applications
 packages/{ui,core,config,validation,finance,auth,db,typescript-config}/
 supabase/{migrations,tests,config.toml,seed.sql}
-docs/{architecture,development,deployment,security,adr,specs}/
+docs/{architecture,development,deployment,security,products,roadmap,adr,specs}/
 e2e/                              Playwright browser checks
 ```
 
 Future responsibilities for storage, email, PDF, and test fixtures are documented. Empty placeholder packages are deliberately not included.
 
-The [`documentation index`](docs/README.md) is the starting point for maintainers and Codex. It links the [roadmap Kanban](docs/roadmap/index.html), [code map](docs/architecture/code-map.md), task-specific guides, and architecture decisions.
+The [`documentation index`](docs/README.md) is the starting point for maintainers and Codex. It links the [product overview](docs/products/README.md), [roadmap Kanban](docs/roadmap/index.html), [code map](docs/architecture/code-map.md), task-specific guides, and architecture decisions.
 
 ## Local setup
 

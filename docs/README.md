@@ -20,6 +20,7 @@ This index is the shortest route into the repository for developers and Codex. T
 | Change shared UI or product branding                   | [Design system](architecture/design-system.md), [monorepo boundaries](architecture/monorepo.md)                                                                                                  |
 | Change dependencies, checks, hooks, or CI              | [Quality and security](development/quality-and-security.md), [testing](development/testing.md), [engineering standards](development/engineering-standards.md)                                    |
 | Configure or release an environment                    | [Environment separation](deployment/environments.md), [Supabase](deployment/supabase.md), [Vercel](deployment/vercel.md), [environment variables](development/environment-variables.md)          |
+| Onboard to the products and validate product scope     | [Product overview](products/README.md), [feature specification template](specs/feature-template.md)                                                                                              |
 | Follow the roadmap and update task status              | [Roadmap Kanban](roadmap/index.html), [roadmap update guide](roadmap/README.md)                                                                                                                  |
 | Understand a decision and its trade-offs               | [ADR index](adr/README.md)                                                                                                                                                                       |
 
@@ -38,6 +39,7 @@ Documentation explains intent and workflows. Implementation and configuration ar
 | Test coverage                                            | `packages/*/*.test.*`, `supabase/tests/`, `e2e/`, and CI workflows                              |
 | Commands and checks                                      | Root `package.json`, `turbo.json`, `.vscode/tasks.json`, and `.github/workflows/`               |
 | Roadmap tasks and rendered board                         | `docs/roadmap/tasks.json` is canonical; `docs/roadmap/index.html` is generated                  |
+| Product direction and current state                      | `docs/products/README.md`; route and code behavior remain authoritative                         |
 
 Do not copy dependency versions or claims that checks “currently pass” into long-lived guides. Link to manifests and describe the command and its requirements instead.
 

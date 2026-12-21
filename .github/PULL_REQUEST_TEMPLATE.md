@@ -2,9 +2,17 @@
 
 <!-- What changed and why? -->
 
+## Product and scope
+
+- Product/app or shared foundation: <!-- Bailory, Syndory, Renovory, shared, or N/A -->
+- PRD/feature spec/roadmap reference: <!-- Link the accepted scope or discovery task, or explain why this is N/A -->
+- Intended user outcome: <!-- What user problem or engineering outcome changes? -->
+
 ## Review checklist
 
 - [ ] I followed the repository engineering standards and checked the relevant app/package instructions.
+- [ ] The change follows the [product overview](../docs/products/README.md) and a linked accepted PRD/spec, or is explicitly a discovery/foundation change; navigation placeholders are not treated as delivered features.
+- [ ] Product scope, current behavior, and roadmap status are updated when this change affects them.
 - [ ] I reused existing code where possible and checked that added files, exports, dependencies, translations, and SQL objects have real callers.
 - [ ] Removed code has no static or dynamic references; obsolete docs and translations were updated.
 - [ ] Authorization, tenant boundaries, and sensitive data handling were reviewed where applicable.

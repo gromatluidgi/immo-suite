@@ -130,6 +130,27 @@
       "dependsOn": []
     },
     {
+      "id": "product-direction-guide",
+      "title": "Documenter le cap produit et les règles de périmètre",
+      "summary": "Clarifier les objectifs Bailory, Syndory et Renovory, distinguer la navigation des capacités livrées et renforcer la revue du périmètre dans les PR.",
+      "product": "platform",
+      "area": "product",
+      "status": "done",
+      "priority": "unset",
+      "updatedAt": "2026-12-21",
+      "tags": ["product-direction", "codex", "scope", "onboarding"],
+      "acceptance": [
+        "Les objectifs produits et domaines suggérés par le shell sont documentés sans présenter les modules vides comme des fonctionnalités livrées.",
+        "Les décisions produit à résoudre dans les PRD et les portes de validation agent/humain sont explicites.",
+        "Les références produit et spécification sont intégrées aux instructions et au modèle de PR."
+      ],
+      "references": [
+        { "label": "Cap produit et onboarding", "href": "../products/README.md" },
+        { "label": "Index documentaire", "href": "../README.md" }
+      ],
+      "dependsOn": []
+    },
+    {
       "id": "prd-syndory",
       "title": "Rédiger le PRD de Syndory",
       "summary": "Définir les utilisateurs, problèmes, périmètre, règles métier, permissions, données et critères d’acceptation de Syndory.",
