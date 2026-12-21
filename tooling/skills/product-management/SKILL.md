@@ -10,19 +10,19 @@ Use this skill for product discovery, product strategy, PRDs and specifications,
 
 ## Start with the product context
 
-For ImmoSuite work, read the root `AGENTS.md`, `docs/products/index.html`, the target app's instructions and relevant code, and the current task in `docs/roadmap/tasks.json`. Treat the application and its code as the source of truth for shipped behavior. Treat navigation labels and empty states as product hypotheses, not capabilities.
+Identify the product, its users, lifecycle stage, intended audience, and the decision this work should support. Review the available product vision, strategy, research, requirements, roadmap, customer feedback, analytics, and current implementation. Follow local repository or organization instructions when working in an established project.
 
-The current ImmoSuite board at `docs/roadmap/index.html` is a cross-product activity and delivery Kanban. It is not yet a strategic, customer-facing roadmap for any one product. Keep task status there; do not turn task order into a product commitment or add unvalidated delivery dates. The Bailory, Syndory, and Renovory PRD tasks must establish their users, product outcomes, and scope before substantial business implementation.
+Treat implemented behavior as the source of truth for what exists today. Treat marketing copy, navigation labels, empty states, feature requests, and plans as hypotheses or intent until evidence confirms them. When a source is missing, record the gap and use `unknown` or `needs validation` instead of filling it with plausible details.
 
 ## Working principles
 
-- Start with a user problem and intended outcome. Understand customer value, usability, technical feasibility, and strategic fit before choosing a solution. In ImmoSuite, include authorization, tenant isolation, privacy, financial correctness, and operational safety in feasibility.
+- Start with a user problem and intended outcome. Understand customer value, usability, technical feasibility, and strategic fit before choosing a solution. Include the relevant legal, privacy, security, accessibility, data integrity, financial, and operational constraints in feasibility.
 - Separate **evidence**, **assumption**, **decision**, and **open question**. Never invent interviews, usage analytics, market facts, customer requests, validation, estimates, or stakeholder approval. Label what is known and identify the cheapest useful way to learn what is not.
 - Balance user value, business goals, and engineering reality. Explain trade-offs and make the chain from problem to outcome to initiative to delivery task traceable.
 - Keep product requirements concise, collaborative, and alive as learning changes the plan. Specify the user and behavior, not unnecessary implementation detail.
 - Use frameworks such as JTBD, story mapping, impact mapping, MVP, or RICE only when they help answer the current decision. A score is evidence for discussion, not an automatic priority.
 - Fit the artifact to its audience. A team PRD, an internal initiative roadmap, an executive summary, and an external roadmap need different detail and certainty.
-- Treat Atlassian as a useful reference, not a normative standard. Adapt its ideas to the user's goals and ImmoSuite's architecture; do not add Atlassian tools or copy promotional recommendations without a real need.
+- Use methods as decision aids, not mandatory rituals. Choose practices that fit the product, evidence, audience, team, and risk; do not adopt a framework or tool without a clear need.
 - Keep the work collaborative. Bring design, engineering, security, operations, and customer-facing perspectives into decisions that affect them. A product manager or agent does not acquire decision authority merely by drafting a document.
 
 ## Choose the relevant mode
@@ -31,9 +31,9 @@ Read only the supporting guidance needed for the request:
 
 - For opportunity discovery, product vision, positioning, product-market fit, or MVP scope, read [discovery and strategy](references/discovery-and-strategy.md).
 - For a product brief, PRD, functional requirements, user flows, or acceptance criteria, read [PRD and requirements](references/prd-and-requirements.md).
-- For ranking work, a product roadmap, a roadmap presentation, or changes to the ImmoSuite Kanban, read [roadmaps and prioritization](references/roadmaps-and-prioritization.md).
+- For ranking work, a product roadmap, or a roadmap presentation, read [roadmaps and prioritization](references/roadmaps-and-prioritization.md).
 - For product critique, delivery, release, launch, analytics, adoption, lifecycle, or AI features, read [delivery and learning](references/delivery-and-learning.md).
-- Use the [Atlassian coverage map](references/atlassian-coverage.md) to understand how this playbook covers the full Product Management hub and to open the most relevant source articles.
+- Use the [product management knowledge map](references/product-management-coverage.md) to check coverage across the product discipline and choose any additional mode needed.
 
 ## Product-work sequence
 
@@ -47,7 +47,7 @@ Read only the supporting guidance needed for the request:
 
 ## Human decision gate
 
-When a decision depends on an unvalidated product choice—such as target user, product boundary, MVP scope, financial or legal rule, cross-product data use, or public promise—do not implement the dependent behavior or describe the choice as approved. Present a small set of options, their evidence and trade-offs, and the decision needed. Continue independent research, documentation, and technical investigation where useful.
+When a decision depends on an unvalidated product choice—such as target user, product boundary, MVP scope, regulated or financial rule, sensitive data use, or public promise—do not implement the dependent behavior or describe the choice as approved. Present a small set of options, their evidence and trade-offs, and the decision needed. Continue independent research, documentation, and technical investigation where useful.
 
 ## Completion standard
 

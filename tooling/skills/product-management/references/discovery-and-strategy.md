@@ -19,7 +19,7 @@ Discovery is continuous and connected to delivery. Do not treat it as a one-time
 3. Link evidence and its provenance: interviews, observed behavior, support cases, analytics, market research, prototype feedback, or technical investigation. Separate direct evidence from interpretation.
 4. List assumptions and the risks if each is false. Identify the cheapest ethical test that can reduce the most consequential uncertainty.
 5. Explore more than one solution, including a process change or no change when relevant.
-6. Assess whether each candidate is valuable to customers, usable, feasible to build and operate, and strategically supported. Add security, privacy, accessibility, and financial/legal correctness for ImmoSuite where relevant.
+6. Assess whether each candidate is valuable to customers, usable, feasible to build and operate, and strategically supported. Include relevant security, privacy, accessibility, regulatory, data, and financial constraints.
 7. Record what was learned and whether the opportunity should proceed, change, wait, or stop.
 
 Use a research method that fits the question. Interviews explain motivations and context; behavior data shows what people do; surveys estimate reported patterns across a defined sample; prototypes test comprehension and interaction; engineering spikes answer feasibility questions. One method rarely proves every dimension. Never claim statistical confidence from a small convenience sample.

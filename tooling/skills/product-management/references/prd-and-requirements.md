@@ -4,11 +4,11 @@
 
 A PRD is a concise shared understanding of why work matters, for whom, what behavior and outcomes are in scope, and how the team will learn whether it worked. It is a living entry point to evidence, designs, decisions, and delivery work, not an exhaustive contract that freezes all details before discovery.
 
-For ImmoSuite, distinguish:
+Keep product intent, bounded feature requirements, and delivery tracking connected but distinct:
 
-- A **product PRD** establishes an application's audience, core jobs, product boundaries, rules, MVP and outcomes.
-- A **feature specification** makes a substantial, bounded implementation ready for engineering using `docs/specs/feature-template.md`.
-- A **delivery ticket/task** tracks a concrete piece of work and links back to the product intent and requirements.
+- A **product PRD** establishes an audience, core jobs, product boundaries, domain rules, MVP, and outcomes.
+- A **feature specification** makes a substantial, bounded change ready for implementation, following the team's existing template when available.
+- A **delivery ticket or task** tracks a concrete piece of work and links back to the product intent and requirements.
 
 ## Product PRD structure
 
@@ -21,7 +21,7 @@ Adapt this structure to the decision. Keep unneeded sections short and link deta
 5. **Users and scenarios** — primary/secondary users, responsibilities, key journeys, trigger, preconditions, normal path, meaningful edge cases, and accessibility needs.
 6. **Scope** — MVP/in-scope outcomes, explicit non-goals, deferred ideas, and dependencies. Keep a feature wishlist separate from committed scope.
 7. **Requirements and acceptance** — observable behaviors, business rules, permissions, validation, errors, empty/loading/success states, and testable acceptance criteria. Link interaction designs or user flows.
-8. **Data and system constraints** — data ownership, organization/tenant boundary, source of truth, retention and deletion, privacy, integrations, migration/compatibility, audit, performance, reliability, and security considerations as relevant.
+8. **Data and system constraints** — data ownership and boundaries, source of truth, retention and deletion, privacy, integrations, migration/compatibility, audit, performance, reliability, and security considerations as relevant.
 9. **Assumptions, risks, and open questions** — evidence needed, likelihood/impact where useful, owner of the next decision when known, and a resolution path. Mark blocking versus safely deferred uncertainty.
 10. **Delivery and rollout** — vertical slices, dependencies, release/rollout, support/training, monitoring, rollback or recovery, and post-launch learning. Use dates only when a real constraint or validated commitment exists.
 11. **Decision/change log** — what changed, why, evidence that changed it, and links to implementation/feedback.

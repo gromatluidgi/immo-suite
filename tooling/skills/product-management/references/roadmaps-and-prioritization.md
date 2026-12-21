@@ -4,7 +4,7 @@
 
 A **product roadmap** is an audience-facing view of product direction: the outcomes or problems to pursue, why they matter, the initiatives being explored or committed to, and the uncertainty around timing. A **delivery plan/backlog** decomposes an initiative into requirements, epics, stories, and tasks for execution.
 
-For ImmoSuite, `docs/roadmap/index.html` is currently the cross-product activity Kanban. Use it for activity status and links. Its columns do not represent validated product strategy or a promise to customers. When product PRDs mature, initiatives can be linked to their delivery tasks without turning every task into a roadmap item.
+When a project already has a task board or backlog, use it for delivery status and links. Do not treat task order, board columns, or issue dates as validated product strategy or a customer promise. Link product initiatives to delivery work without turning every task into a roadmap item.
 
 ## Prioritize opportunities
 
@@ -19,7 +19,7 @@ Compare opportunities using the factors that matter to the decision:
 
 Use RICE only when its inputs can be estimated consistently: reach over a named time period, impact on a named outcome, confidence grounded in evidence, and effort including design, engineering, QA, operations, and dependencies. `(Reach × Impact × Confidence) ÷ Effort` is a comparison aid, not an objective truth. Preserve the assumptions and rationale; do not manufacture a score to create false precision. Other frameworks are optional and similarly do not replace judgment.
 
-When recommending an order, explain the trade-off, what is being deferred, the main uncertainty, and what evidence would change the ranking. Keep `unset` priority when no authorized decision has set it. Do not convert an estimate or a ranking into a delivery date.
+When recommending an order, explain the trade-off, what is being deferred, the main uncertainty, and what evidence would change the ranking. Mark priority as undecided when no authorized owner has set it. Do not convert an estimate or a ranking into a delivery date.
 
 ## Build a roadmap
 
@@ -45,4 +45,4 @@ Avoid buzzwords, unsupported business cases, and false certainty. Distinguish co
 
 ## Keep the Kanban useful
 
-For the ImmoSuite board, use the schema and status definitions in `docs/roadmap/README.md`. Keep stable IDs, explicit acceptance criteria, verified links, honest blockers, and updated dates. Do not invent task owners, estimates, deadlines, or priorities. `done` means the acceptance criteria are met, not that an empty route exists or an idea has been discussed.
+For an existing task board, follow its schema and status definitions. Keep stable identifiers, explicit acceptance criteria, verified links, honest blockers, and current dates. Do not invent owners, estimates, deadlines, or priorities. A task is complete when its acceptance criteria are met, not when an idea has merely been discussed.

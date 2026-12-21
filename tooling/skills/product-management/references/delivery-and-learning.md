@@ -10,7 +10,7 @@ For each slice:
 - define behavior and acceptance criteria, including permissions, failure cases, empty/loading states, and recovery;
 - surface technical and product dependencies early and keep later work less detailed when it is still uncertain;
 - involve engineering, design, QA, operations, and security at the point their input changes the decision;
-- verify the behavior in the right layers, including tenant isolation, financial precision, localization, accessibility, and migration safety where applicable.
+- verify the behavior at the relevant layers, including authorization, data boundaries, financial correctness, localization, accessibility, and migration safety where applicable.
 
 ## Product critique
 
