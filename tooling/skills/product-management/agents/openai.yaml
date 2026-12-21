@@ -1,0 +1,6 @@
+interface:
+  display_name: "Gestion de produit"
+  short_description: "Découverte, PRD, roadmaps et mesure produit"
+  default_prompt: "$product-management : cadre une opportunité, rédige un PRD ou relie une roadmap aux résultats attendus."
+policy:
+  allow_implicit_invocation: true
