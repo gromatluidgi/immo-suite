@@ -29,6 +29,8 @@ Before a rollout, tailor the checklist to the risk and audience. Confirm:
 
 Launch is an adoption and learning step, not the end of product work. Do not create a launch event, feature flag, analytics dependency, or support process unless the product and risk need them.
 
+For a go-to-market or launch plan, identify the audience, value claim, availability and rollout scope, channels, enablement and support needs, owner, timing constraints, and feedback path. Check that the message matches what users can actually do. Separate a launch date required by a real dependency from a forecast, and do not promise roadmap hypotheses as committed capabilities.
+
 ## Measure outcomes and learn
 
 Define the learning question before instrumenting. Choose a small set of measures:
@@ -41,6 +43,10 @@ Define the learning question before instrumenting. Choose a small set of measure
 Combine product analytics with interviews, usability feedback, support themes, and operational data. Quantitative data describes observed behavior but may not explain why; qualitative feedback adds context but does not estimate prevalence by itself. Protect personal and sensitive data, minimize collection, honor consent/policy, and avoid logging private content.
 
 Use NPS only when recommendation intent is a relevant question and the survey method is responsible; it is not a substitute for task success, usability, adoption, retention, support, or business outcomes. Avoid vanity metrics and using activity volume as proof of value. After release, compare with the baseline, investigate segments and failure cases, then decide to iterate, expand, reposition, or stop.
+
+## Growth and product-led growth
+
+Start growth work with a user value exchange: a product experience should help users reach value, return to it, or share it because it solves a real problem. Map the journey or loop, identify the largest evidence-backed constraint, and improve one meaningful step at a time. Track activation, conversion, retention, or referral only when the measure matches the product and decision; pair it with quality, trust, and user-harm guardrails. Treat acquisition tactics and viral mechanics as hypotheses, and avoid optimizing a funnel step that worsens the complete user outcome.
 
 ## Product lifecycle, portfolio, and operations
 

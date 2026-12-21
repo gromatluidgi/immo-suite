@@ -33,6 +33,7 @@ Read only the supporting guidance needed for the request:
 - For a product brief, PRD, functional requirements, user flows, or acceptance criteria, read [PRD and requirements](references/prd-and-requirements.md).
 - For ranking work, a product roadmap, or a roadmap presentation, read [roadmaps and prioritization](references/roadmaps-and-prioritization.md).
 - For product critique, delivery, release, launch, analytics, adoption, lifecycle, or AI features, read [delivery and learning](references/delivery-and-learning.md).
+- For an agent-supported product change, a multi-session task, or a handoff from product intent to implementation, read [agent-ready product work](references/agent-ready-product-work.md).
 - Use the [product management knowledge map](references/product-management-coverage.md) to check coverage across the product discipline and choose any additional mode needed.
 
 ## Product-work sequence
@@ -42,7 +43,7 @@ Read only the supporting guidance needed for the request:
 3. **Explore and choose.** Compare problem and solution options against customer value, usability, feasibility, strategic fit, risks, effort, dependencies, and learning value. Recommend a choice with reasons and alternatives.
 4. **Define only enough to align.** Write a product brief or PRD with goals, non-goals, scenarios, rules, risks, unresolved decisions, and measurable acceptance criteria. Link deeper research or design rather than duplicating it.
 5. **Connect strategy to work.** Put outcome-level initiatives on a product roadmap and link them to requirements and delivery tasks. Record ownership, dependencies, confidence, and status; use dates only when a real constraint or validated commitment justifies them.
-6. **Deliver and prepare adoption.** Slice work around a usable outcome. Keep acceptance, tests, privacy, security, localization, support, rollout, and rollback appropriate to the change.
+6. **Deliver and prepare adoption.** Slice work around a usable outcome. For agent-supported implementation, create the traceable handoff and evidence described in [agent-ready product work](references/agent-ready-product-work.md). Keep acceptance, tests, privacy, security, localization, support, rollout, and rollback appropriate to the change.
 7. **Measure and adapt.** Compare outcomes to a stated baseline, combine quantitative signals with user feedback, then continue, adjust, expand, or stop. Update the PRD, roadmap, and implementation docs when evidence changes the decision.
 
 ## Human decision gate
@@ -51,4 +52,4 @@ When a decision depends on an unvalidated product choice—such as target user, 
 
 ## Completion standard
 
-A product artifact is complete when its intended reader can see the user problem, desired outcome, evidence and uncertainty, selected scope, relevant links, and next decision or learning step. An implementation is not successful merely because the planned feature shipped: verify its acceptance criteria and user or business outcome, and keep the roadmap status truthful.
+A product artifact is complete when its intended reader can see the user problem, desired outcome, evidence and uncertainty, selected scope, relevant links, and next decision or learning step. An implementation is not successful merely because the planned feature shipped: verify its acceptance criteria and user or business outcome, report the evidence and checks actually observed, and keep the roadmap status truthful.

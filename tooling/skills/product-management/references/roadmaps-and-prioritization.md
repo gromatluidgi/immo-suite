@@ -43,6 +43,12 @@ Tailor the story to the audience. A clear presentation usually moves through:
 
 Avoid buzzwords, unsupported business cases, and false certainty. Distinguish commitments from forecasts and hypotheses. Explain changes to the plan, not only the current status. Use visuals to make direction and dependencies easier to understand, and provide an asynchronous written source or walkthrough when stakeholders are distributed.
 
+## Portfolio and product operations
+
+At portfolio level, compare investment choices using strategic contribution, customer outcomes, product health, uncertainty, dependency risk, and available capability. Make explicit what receives less investment when capacity is finite. Avoid a single score that hides different product maturity, user value, or risk; preserve the rationale and revisit it when evidence changes.
+
+Product operations should make good product decisions easier to repeat: clarify decision rights, keep a small set of canonical artifacts, maintain shared definitions for outcomes and measures, and establish review cadences that match the decision's volatility. Add a process, role, or tool only when it solves a real coordination or information gap. Keep operating activity tied to product outcomes rather than treating ceremony or reporting volume as success.
+
 ## Keep the Kanban useful
 
 For an existing task board, follow its schema and status definitions. Keep stable identifiers, explicit acceptance criteria, verified links, honest blockers, and current dates. Do not invent owners, estimates, deadlines, or priorities. A task is complete when its acceptance criteria are met, not when an idea has merely been discussed.

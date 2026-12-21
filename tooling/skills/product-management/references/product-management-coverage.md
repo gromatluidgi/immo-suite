@@ -30,7 +30,9 @@ Use this map to check that product work considers the relevant disciplines end t
 ## Development, delivery, and launch
 
 - Product development and engineering, collaboration with design and delivery teams, and iterative vertical slices.
+- Agent-ready handoffs, incremental progress, durable task state, independent verification, and evidence-based completion.
 - Product release, product launch, launch checklists, timelines, events, customer communication, and adoption.
+- Growth product management and product-led growth, tied to user value and quality guardrails.
 - Quality, support, risk controls, rollout, monitoring, recovery, and post-launch learning.
 
 ## Measurement and adaptation

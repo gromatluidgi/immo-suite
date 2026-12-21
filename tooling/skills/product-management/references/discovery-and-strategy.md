@@ -42,6 +42,17 @@ Use a JTBD frame when switching behavior and desired progress matter. Use a user
 
 For each strategic choice, record what is in and out, the evidence, the trade-off, and the condition that would cause reconsideration. Check whether a claimed differentiator is valuable to the target audience and defensible in the product context; do not treat a competitor feature list as market validation.
 
+## Positioning and business model
+
+When positioning or market choice is part of the decision, make the comparison concrete:
+
+- **Audience and context:** which customer or user segment is in scope, and what situation makes the problem important?
+- **Alternatives:** what do people use now, including manual work, adjacent products, or doing nothing?
+- **Value proposition:** what meaningful progress does the product help the audience make, and what evidence supports that claim?
+- **Differentiation:** why might this approach be a better fit for that audience than the alternatives, and what evidence could disprove the claim?
+
+Treat market size, willingness to pay, pricing, packaging, and channel assumptions as hypotheses unless supported by evidence. Include them when they materially affect product direction; identify the business owner and the research or experiment needed to resolve them. Do not infer product-market fit from a feature launch, a small convenience sample, or positive comments alone.
+
 ## MVP and experiments
 
 An MVP is a small, usable version that solves a core problem well enough to learn from real use. It is not a low-quality mock, a disconnected pile of minimum features, or permission to skip security and accessibility. State the hypothesis and learning goal, select the smallest real workflow that tests them, decide who can safely use it, and define the signal that would change the next decision.
@@ -51,6 +62,8 @@ Keep prototypes, proofs of concept, and MVPs distinct:
 - A proof of concept tests technical feasibility.
 - A prototype tests a proposed experience or understanding.
 - An MVP lets a real user attempt a valuable job and supplies evidence for the product decision.
+
+For an experiment, write down the hypothesis, target segment, intervention, comparison or baseline, observation window, success and guardrail signals, and decision that follows. Choose a method that can actually distinguish the hypothesis from a plausible alternative. Do not scale an experiment whose instrumentation, sample, or exposure makes the result uninterpretable.
 
 ## Opportunity decision record
 
