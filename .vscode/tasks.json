@@ -22,6 +22,28 @@
       "runOptions": { "instanceLimit": 1 }
     },
     {
+      "label": "ImmoSuite: Open product overview",
+      "type": "shell",
+      "command": "cmd",
+      "args": ["/c", "start", "", "${workspaceFolder}\\docs\\products\\index.html"],
+      "osx": { "command": "open", "args": ["${workspaceFolder}/docs/products/index.html"] },
+      "linux": { "command": "xdg-open", "args": ["${workspaceFolder}/docs/products/index.html"] },
+      "detail": "Opens the ImmoSuite product overview in the system default browser.",
+      "problemMatcher": [],
+      "presentation": { "reveal": "never", "panel": "shared" }
+    },
+    {
+      "label": "ImmoSuite: Open roadmap Kanban",
+      "type": "shell",
+      "command": "cmd",
+      "args": ["/c", "start", "", "${workspaceFolder}\\docs\\roadmap\\index.html"],
+      "osx": { "command": "open", "args": ["${workspaceFolder}/docs/roadmap/index.html"] },
+      "linux": { "command": "xdg-open", "args": ["${workspaceFolder}/docs/roadmap/index.html"] },
+      "detail": "Opens the ImmoSuite roadmap Kanban in the system default browser.",
+      "problemMatcher": [],
+      "presentation": { "reveal": "never", "panel": "shared" }
+    },
+    {
       "label": "ImmoSuite: Format workspace",
       "type": "shell",
       "command": "pnpm",

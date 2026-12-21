@@ -16,6 +16,8 @@ pnpm dev
 
 Bailory is on localhost:3000, Syndory on 3001, Renovory on 3002. Open `/fr/login` for French or `/en/login` for English. Without Supabase variables the public login pages render, but authentication and protected routes are unavailable.
 
+In VS Code, choose **Terminal → Run Task** and select **ImmoSuite: Open product overview** or **ImmoSuite: Open roadmap Kanban** to open the [product overview](../products/index.html) or [roadmap](../roadmap/index.html) in the system default browser.
+
 For a backend, copy `.env.example` or the selected app's `.env.example`, set the local Supabase URL and publishable key, then run:
 
 ```sh
