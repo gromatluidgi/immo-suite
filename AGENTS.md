@@ -56,6 +56,7 @@ Do not create empty packages for future integrations. Storage, email, PDF, billi
 - Describe commands and where to find current versions instead of copying volatile versions or claiming checks permanently pass. Source and CI configuration take precedence over prose.
 - Use ADRs to record why a lasting choice exists. When it changes, add a superseding ADR and update current-state guides; preserve accepted ADRs as history.
 - Do not describe a navigation item, empty state, or generic route as a working product capability. Use a feature specification until the implementation exists.
+- Keep roadmap tasks in `docs/roadmap/tasks.json`; regenerate `docs/roadmap/index.html` with `pnpm roadmap:build` and check it with `pnpm roadmap:check`. Use stable IDs, update task and board dates when a task changes, and do not invent priorities, owners, estimates, or deadlines.
 
 ## Data and security rules
 

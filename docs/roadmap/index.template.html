@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Roadmap Kanban du monorepo ImmoSuite, consultable hors ligne."
+    />
+    <title>ImmoSuite · Roadmap Kanban</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        --ink: #172326;
+        --muted: #647276;
+        --line: #dce5e4;
+        --paper: #f4f7f5;
+        --surface: #fff;
+        --teal: #167968;
+        --teal-dark: #10584e;
+        --teal-soft: #e1f3ed;
+        --orange: #a95224;
+        --orange-soft: #fff0e5;
+        --purple: #6250a0;
+        --purple-soft: #eeeaff;
+        --blue: #2e6480;
+        --blue-soft: #e6f2f8;
+        --shadow: 0 14px 40px rgb(23 35 38 / 7%);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      body {
+        min-width: 320px;
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 92% 0, rgb(44 145 121 / 10%), transparent 34rem),
+          var(--paper);
+        color: var(--ink);
+      }
+
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+
+      button,
+      select,
+      input {
+        color: inherit;
+      }
+
+      a {
+        color: var(--teal-dark);
+      }
+
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #e6a845;
+        outline-offset: 3px;
+      }
+
+      .page {
+        width: min(1640px, calc(100% - 48px));
+        margin: 0 auto;
+        padding: 28px 0 38px;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 4px 0 30px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--muted);
+        font-size: 0.81rem;
+        font-weight: 720;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 40px;
+        height: 40px;
+        place-items: center;
+        border-radius: 13px;
+        background: var(--teal-dark);
+        color: white;
+        font-size: 0.9rem;
+        letter-spacing: -0.06em;
+      }
+
+      .source-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 13px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgb(255 255 255 / 72%);
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+
+      .source-chip::before {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--teal);
+        content: "";
+      }
+
+      .intro {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 32px;
+        margin: 5px 0 25px;
+      }
+
+      .eyebrow {
+        margin: 0 0 10px;
+        color: var(--teal);
+        font-size: 0.75rem;
+        font-weight: 760;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2.2rem, 5vw, 4.4rem);
+        font-weight: 740;
+        letter-spacing: -0.065em;
+        line-height: 0.98;
+      }
+
+      .lede {
+        max-width: 690px;
+        margin: 15px 0 0;
+        color: var(--muted);
+        font-size: 1.02rem;
+        line-height: 1.6;
+      }
+
+      .guide-link {
+        flex: 0 0 auto;
+        padding: 11px 15px;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        background: var(--surface);
+        font-size: 0.85rem;
+        font-weight: 650;
+        text-decoration: none;
+        transition:
+          border-color 140ms ease,
+          transform 140ms ease;
+      }
+
+      .guide-link:hover {
+        transform: translateY(-1px);
+        border-color: #9dc7bc;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 17px;
+      }
+
+      .stat {
+        min-height: 107px;
+        padding: 16px 18px;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        background: rgb(255 255 255 / 82%);
+      }
+
+      .stat-label {
+        display: block;
+        color: var(--muted);
+        font-size: 0.79rem;
+        font-weight: 620;
+      }
+
+      .stat-value {
+        display: block;
+        margin-top: 9px;
+        font-size: 1.9rem;
+        font-weight: 740;
+        letter-spacing: -0.06em;
+      }
+
+      .stat-note {
+        margin-left: 5px;
+        color: var(--muted);
+        font-size: 0.75rem;
+        font-weight: 520;
+        letter-spacing: 0;
+      }
+
+      .progress-wrap {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-top: 12px;
+      }
+
+      .progress-track {
+        height: 5px;
+        flex: 1;
+        overflow: hidden;
+        border-radius: 99px;
+        background: #e6eeeb;
+      }
+
+      .progress-fill {
+        height: 100%;
+        border-radius: inherit;
+        background: var(--teal);
+        transition: width 180ms ease;
+      }
+
+      .progress-label {
+        color: var(--muted);
+        font-size: 0.72rem;
+        font-weight: 680;
+      }
+
+      .toolbar {
+        display: grid;
+        grid-template-columns: minmax(220px, 1.7fr) repeat(2, minmax(145px, 0.65fr)) auto auto;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 15px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+
+      .field-wrap {
+        position: relative;
+      }
+
+      .field-wrap::before {
+        position: absolute;
+        top: 50%;
+        left: 13px;
+        width: 11px;
+        height: 11px;
+        transform: translateY(-60%);
+        border: 1.7px solid #72817f;
+        border-radius: 50%;
+        content: "";
+        pointer-events: none;
+      }
+
+      .field-wrap::after {
+        position: absolute;
+        top: calc(50% + 5px);
+        left: 24px;
+        width: 5px;
+        height: 1.7px;
+        transform: rotate(45deg);
+        background: #72817f;
+        content: "";
+        pointer-events: none;
+      }
+
+      .search,
+      .select {
+        width: 100%;
+        min-height: 41px;
+        border: 1px solid #dfe7e5;
+        border-radius: 9px;
+        background: #fbfcfb;
+        font-size: 0.84rem;
+      }
+
+      .search {
+        padding: 0 13px 0 36px;
+      }
+
+      .select {
+        padding: 0 12px;
+      }
+
+      .search::placeholder {
+        color: #8a9694;
+      }
+
+      .checkbox-label {
+        display: inline-flex;
+        min-height: 41px;
+        align-items: center;
+        gap: 8px;
+        padding: 0 5px;
+        color: var(--muted);
+        font-size: 0.78rem;
+        white-space: nowrap;
+      }
+
+      .checkbox-label input {
+        width: 16px;
+        height: 16px;
+        accent-color: var(--teal);
+      }
+
+      .reset-button {
+        min-height: 41px;
+        padding: 0 13px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: white;
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 0.78rem;
+        font-weight: 650;
+        white-space: nowrap;
+      }
+
+      .reset-button:hover {
+        border-color: #9dc7bc;
+        color: var(--teal-dark);
+      }
+
+      .board-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 0 2px 10px;
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+
+      .board-meta strong {
+        color: var(--ink);
+        font-weight: 670;
+      }
+
+      .board-hint {
+        color: #87918f;
+        text-align: right;
+      }
+
+      .board {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(265px, 1fr));
+        align-items: start;
+        gap: 12px;
+        overflow-x: auto;
+        padding: 2px 2px 14px;
+        scrollbar-color: #bdcfca transparent;
+        scrollbar-width: thin;
+      }
+
+      .lane {
+        min-width: 0;
+        min-height: 280px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        background: rgb(235 241 238 / 76%);
+      }
+
+      .lane-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin: 2px 1px 12px;
+      }
+
+      .lane-title-wrap {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .lane-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--lane-color, #87918f);
+      }
+
+      .lane-title {
+        margin: 0;
+        font-size: 0.84rem;
+        font-weight: 730;
+        letter-spacing: -0.02em;
+      }
+
+      .lane-count {
+        display: inline-grid;
+        min-width: 23px;
+        height: 23px;
+        place-items: center;
+        border: 1px solid #d6e0dd;
+        border-radius: 7px;
+        background: rgb(255 255 255 / 72%);
+        color: var(--muted);
+        font-size: 0.7rem;
+        font-weight: 720;
+      }
+
+      .lane-cards {
+        display: grid;
+        gap: 9px;
+      }
+
+      .task-card {
+        padding: 13px;
+        border: 1px solid #e0e8e5;
+        border-radius: 12px;
+        background: var(--surface);
+        box-shadow: 0 3px 8px rgb(23 35 38 / 3%);
+        transition:
+          box-shadow 140ms ease,
+          transform 140ms ease,
+          border-color 140ms ease;
+      }
+
+      .task-card:hover {
+        transform: translateY(-1px);
+        border-color: #c8dcd5;
+        box-shadow: 0 8px 18px rgb(23 35 38 / 7%);
+      }
+
+      .card-kicker,
+      .card-badges,
+      .tag-list {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .card-kicker {
+        justify-content: space-between;
+        margin-bottom: 8px;
+      }
+
+      .task-id {
+        color: #8a9694;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.65rem;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        min-height: 21px;
+        padding: 2px 7px;
+        border-radius: 6px;
+        background: #eef2f1;
+        color: #465653;
+        font-size: 0.64rem;
+        font-weight: 680;
+        line-height: 1.2;
+      }
+
+      .badge-product[data-product="bailory"] {
+        background: #e8f1ff;
+        color: #315a9a;
+      }
+
+      .badge-product[data-product="syndory"] {
+        background: #e1f3ed;
+        color: #176b58;
+      }
+
+      .badge-product[data-product="renovory"] {
+        background: #fff0df;
+        color: #93511e;
+      }
+
+      .badge-product[data-product="platform"],
+      .badge-product[data-product="shared"] {
+        background: #eeeaff;
+        color: #5d4e95;
+      }
+
+      .priority[data-priority="p0"],
+      .priority[data-priority="p1"] {
+        background: var(--orange-soft);
+        color: var(--orange);
+      }
+
+      .priority[data-priority="p2"] {
+        background: var(--blue-soft);
+        color: var(--blue);
+      }
+
+      .priority[data-priority="p3"],
+      .priority[data-priority="unset"] {
+        background: #f0f2f1;
+        color: #667472;
+      }
+
+      .task-title {
+        margin: 0;
+        font-size: 0.91rem;
+        font-weight: 720;
+        letter-spacing: -0.024em;
+        line-height: 1.35;
+      }
+
+      .task-summary {
+        margin: 8px 0 11px;
+        color: #5d6b69;
+        font-size: 0.77rem;
+        line-height: 1.48;
+      }
+
+      .tag-list {
+        gap: 5px;
+      }
+
+      .tag {
+        padding: 3px 6px;
+        border: 1px solid #e6ecea;
+        border-radius: 6px;
+        color: #6b7976;
+        font-size: 0.63rem;
+      }
+
+      .task-card details {
+        margin-top: 11px;
+        padding-top: 9px;
+        border-top: 1px solid #edf1ef;
+      }
+
+      .task-card summary {
+        color: var(--teal-dark);
+        cursor: pointer;
+        font-size: 0.72rem;
+        font-weight: 680;
+      }
+
+      .detail-section {
+        margin-top: 10px;
+      }
+
+      .detail-label {
+        margin: 0 0 5px;
+        color: #596966;
+        font-size: 0.67rem;
+        font-weight: 730;
+        text-transform: uppercase;
+      }
+
+      .acceptance-list,
+      .dependency-list {
+        display: grid;
+        gap: 5px;
+        margin: 0;
+        padding-left: 18px;
+        color: #596966;
+        font-size: 0.72rem;
+        line-height: 1.4;
+      }
+
+      .reference-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 10px;
+        font-size: 0.72rem;
+      }
+
+      .reference-list a {
+        text-decoration-thickness: 1px;
+        text-underline-offset: 2px;
+      }
+
+      .card-updated {
+        margin: 10px 0 0;
+        color: #8a9694;
+        font-size: 0.65rem;
+      }
+
+      .empty-state {
+        margin: 0;
+        padding: 23px 10px;
+        border: 1px dashed #cbd9d5;
+        border-radius: 10px;
+        color: #7d8b88;
+        font-size: 0.75rem;
+        text-align: center;
+      }
+
+      .more-button {
+        width: 100%;
+        min-height: 37px;
+        margin-top: 9px;
+        border: 1px solid #d3e0dc;
+        border-radius: 9px;
+        background: #fff;
+        color: var(--teal-dark);
+        cursor: pointer;
+        font-size: 0.73rem;
+        font-weight: 690;
+      }
+
+      .more-button:hover {
+        border-color: #9dc7bc;
+        background: #f7fbf9;
+      }
+
+      .no-results {
+        grid-column: 1 / -1;
+        padding: 34px 20px;
+        border: 1px dashed #cbd9d5;
+        border-radius: 15px;
+        background: rgb(255 255 255 / 72%);
+        color: var(--muted);
+        text-align: center;
+      }
+
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 13px;
+        padding: 14px 2px 0;
+        border-top: 1px solid var(--line);
+        color: #81908d;
+        font-size: 0.72rem;
+        line-height: 1.5;
+      }
+
+      .footer code {
+        color: #52635f;
+        font-size: 0.7rem;
+      }
+
+      @media (max-width: 1120px) {
+        .toolbar {
+          grid-template-columns: minmax(200px, 1fr) repeat(2, minmax(130px, 0.55fr));
+        }
+
+        .checkbox-label,
+        .reset-button {
+          justify-self: start;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .page {
+          width: min(100% - 28px, 620px);
+          padding-top: 18px;
+        }
+
+        .topbar {
+          padding-bottom: 26px;
+        }
+
+        .intro {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 16px;
+        }
+
+        .stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .toolbar {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .field-wrap {
+          grid-column: 1 / -1;
+        }
+
+        .board {
+          grid-template-columns: 1fr;
+          overflow-x: visible;
+        }
+
+        .lane {
+          min-height: auto;
+        }
+
+        .footer {
+          flex-direction: column;
+        }
+      }
+
+      @media (max-width: 440px) {
+        .source-chip {
+          padding: 8px 10px;
+          font-size: 0.7rem;
+        }
+
+        .toolbar {
+          grid-template-columns: 1fr;
+        }
+
+        .field-wrap {
+          grid-column: auto;
+        }
+
+        .checkbox-label,
+        .reset-button {
+          grid-column: 1;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms;
+          animation-iteration-count: 1;
+          transition-duration: 0.01ms;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">IS</div>
+          <span>ImmoSuite · Workspace</span>
+        </div>
+        <div class="source-chip">Vue locale · hors ligne</div>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow">Roadmap · activité · amélioration continue</p>
+            <h1 id="page-title">Garder le cap.</h1>
+            <p class="lede">
+              Une vue commune des fondations, décisions et travaux à venir. Cherchez une tâche,
+              filtrez par application, puis ouvrez une carte pour ses critères et références.
+            </p>
+          </div>
+          <a class="guide-link" href="README.md">Comment gérer ce board <span aria-hidden="true">↗</span></a>
+        </section>
+
+        <section class="stats" aria-label="Avancement de la roadmap">
+          <article class="stat">
+            <span class="stat-label">Tâches ouvertes</span>
+            <strong class="stat-value" id="stat-open">0</strong>
+          </article>
+          <article class="stat">
+            <span class="stat-label">En cours</span>
+            <strong class="stat-value" id="stat-active">0</strong>
+          </article>
+          <article class="stat">
+            <span class="stat-label">Bloquées</span>
+            <strong class="stat-value" id="stat-blocked">0</strong>
+          </article>
+          <article class="stat">
+            <span class="stat-label">Terminées</span>
+            <strong class="stat-value" id="stat-done">0</strong>
+            <div class="progress-wrap">
+              <div
+                class="progress-track"
+                id="progress-track"
+                role="progressbar"
+                aria-label="Tâches terminées"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              >
+                <div class="progress-fill" id="progress-fill"></div>
+              </div>
+              <span class="progress-label" id="progress-label">0 %</span>
+            </div>
+          </article>
+        </section>
+
+        <section class="toolbar" aria-label="Filtres de tâches">
+          <div class="field-wrap">
+            <label class="visually-hidden" for="search">Rechercher dans les tâches</label>
+            <input
+              class="search"
+              id="search"
+              type="search"
+              placeholder="Rechercher une tâche, un tag, un identifiant…"
+              autocomplete="off"
+            />
+          </div>
+          <label>
+            <span class="visually-hidden">Application</span>
+            <select class="select" id="product-filter">
+              <option value="all">Toutes les applications</option>
+              <option value="platform">Plateforme</option>
+              <option value="shared">Transverse</option>
+              <option value="bailory">Bailory</option>
+              <option value="syndory">Syndory</option>
+              <option value="renovory">Renovory</option>
+            </select>
+          </label>
+          <label>
+            <span class="visually-hidden">Priorité</span>
+            <select class="select" id="priority-filter">
+              <option value="all">Toutes les priorités</option>
+              <option value="unset">À prioriser</option>
+              <option value="p0">P0 · Immédiate</option>
+              <option value="p1">P1 · Haute</option>
+              <option value="p2">P2 · Normale</option>
+              <option value="p3">P3 · Basse</option>
+            </select>
+          </label>
+          <label class="checkbox-label">
+            <input id="hide-done" type="checkbox" checked />
+            Masquer les terminées
+          </label>
+          <button class="reset-button" id="reset-filters" type="button">Effacer les filtres</button>
+        </section>
+
+        <div class="board-meta">
+          <span id="result-count" aria-live="polite">Chargement…</span>
+          <span class="board-hint">Les cartes terminées restent disponibles en désactivant le filtre.</span>
+        </div>
+        <section class="board" id="board" aria-label="Colonnes du Kanban"></section>
+      </main>
+
+      <footer class="footer">
+        <span id="updated-at">Dernière mise à jour : —</span>
+        <span>Source éditable : <code>docs/roadmap/tasks.json</code> · Vue générée : <code>index.html</code></span>
+      </footer>
+    </div>
+
+    <script id="roadmap-data" type="application/json">"__ROADMAP_DATA__"</script>
+    <script>
+      (() => {
+        const roadmap = JSON.parse(document.getElementById("roadmap-data").textContent);
+        const statusColumns = [
+          { id: "inbox", label: "À clarifier", color: "#97733e" },
+          { id: "backlog", label: "À prioriser", color: "#7b8690" },
+          { id: "ready", label: "Prêt", color: "#347893" },
+          { id: "in_progress", label: "En cours", color: "#a76328" },
+          { id: "blocked", label: "Bloqué", color: "#bd514a" },
+          { id: "done", label: "Terminé", color: "#24806b" },
+        ];
+        const productLabels = {
+          platform: "Plateforme",
+          shared: "Transverse",
+          bailory: "Bailory",
+          syndory: "Syndory",
+          renovory: "Renovory",
+        };
+        const areaLabels = {
+          foundation: "Fondations",
+          product: "Produit",
+          quality: "Qualité",
+          security: "Sécurité",
+          operations: "Opérations",
+        };
+        const priorityLabels = {
+          unset: "À prioriser",
+          p0: "P0 · Immédiate",
+          p1: "P1 · Haute",
+          p2: "P2 · Normale",
+          p3: "P3 · Basse",
+        };
+        const pageSize = 40;
+        const expanded = Object.create(null);
+        const taskById = new Map(roadmap.tasks.map((task) => [task.id, task]));
+        const elements = {
+          search: document.getElementById("search"),
+          product: document.getElementById("product-filter"),
+          priority: document.getElementById("priority-filter"),
+          hideDone: document.getElementById("hide-done"),
+          board: document.getElementById("board"),
+          resultCount: document.getElementById("result-count"),
+        };
+
+        const normalize = (value) =>
+          String(value ?? "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLocaleLowerCase("fr-FR");
+
+        function createElement(tag, className, text) {
+          const element = document.createElement(tag);
+          if (className) element.className = className;
+          if (text !== undefined) element.textContent = text;
+          return element;
+        }
+
+        function createList(items, className) {
+          const list = createElement("ul", className);
+          for (const item of items) list.append(createElement("li", "", item));
+          return list;
+        }
+
+        function createCard(task) {
+          const card = createElement("article", "task-card");
+          const kicker = createElement("div", "card-kicker");
+          kicker.append(createElement("span", "task-id", task.id));
+
+          const badges = createElement("div", "card-badges");
+          const product = createElement("span", "badge badge-product", productLabels[task.product]);
+          product.dataset.product = task.product;
+          badges.append(product);
+          const area = createElement("span", "badge", areaLabels[task.area]);
+          badges.append(area);
+          kicker.append(badges);
+          card.append(kicker);
+
+          card.append(createElement("h3", "task-title", task.title));
+          card.append(createElement("p", "task-summary", task.summary));
+
+          const priority = createElement("span", "badge priority", priorityLabels[task.priority]);
+          priority.dataset.priority = task.priority;
+          card.append(priority);
+
+          if (task.tags.length > 0) {
+            const tags = createElement("div", "tag-list");
+            tags.setAttribute("aria-label", "Tags");
+            for (const tag of task.tags) tags.append(createElement("span", "tag", `#${tag}`));
+            card.append(tags);
+          }
+
+          const details = createElement("details");
+          details.append(createElement("summary", "", "Critères et références"));
+
+          const acceptance = createElement("section", "detail-section");
+          acceptance.append(createElement("h4", "detail-label", "Critères d’acceptation"));
+          acceptance.append(createList(task.acceptance, "acceptance-list"));
+          details.append(acceptance);
+
+          if (task.dependsOn.length > 0) {
+            const dependencies = createElement("section", "detail-section");
+            dependencies.append(createElement("h4", "detail-label", "Dépendances"));
+            dependencies.append(
+              createList(
+                task.dependsOn.map((id) => `${id} · ${taskById.get(id).title}`),
+                "dependency-list",
+              ),
+            );
+            details.append(dependencies);
+          }
+
+          if (task.references.length > 0) {
+            const references = createElement("section", "detail-section");
+            references.append(createElement("h4", "detail-label", "Références"));
+            const links = createElement("div", "reference-list");
+            for (const reference of task.references) {
+              const link = createElement("a", "", reference.label);
+              link.href = reference.href;
+              if (/^https?:\/\//i.test(reference.href)) {
+                link.target = "_blank";
+                link.rel = "noreferrer";
+              }
+              links.append(link);
+            }
+            references.append(links);
+            details.append(references);
+          }
+
+          card.append(details);
+          const date = new Intl.DateTimeFormat("fr-FR", {
+            dateStyle: "medium",
+            timeZone: "Europe/Paris",
+          }).format(new Date(`${task.updatedAt}T12:00:00+01:00`));
+          card.append(createElement("p", "card-updated", `Mise à jour · ${date}`));
+          return card;
+        }
+
+        function taskMatches(task, query, product, priority) {
+          if (product !== "all" && task.product !== product) return false;
+          if (priority !== "all" && task.priority !== priority) return false;
+          if (!query) return true;
+          const searchable = [
+            task.id,
+            task.title,
+            task.summary,
+            task.product,
+            productLabels[task.product],
+            task.area,
+            areaLabels[task.area],
+            ...task.tags,
+            ...task.acceptance,
+          ]
+            .map(normalize)
+            .join(" ");
+          return searchable.includes(query);
+        }
+
+        function renderStats() {
+          const total = roadmap.tasks.length;
+          const done = roadmap.tasks.filter((task) => task.status === "done").length;
+          const open = total - done;
+          const active = roadmap.tasks.filter((task) => task.status === "in_progress").length;
+          const blocked = roadmap.tasks.filter((task) => task.status === "blocked").length;
+          const percent = total === 0 ? 0 : Math.round((done / total) * 100);
+
+          document.getElementById("stat-open").textContent = String(open);
+          document.getElementById("stat-active").textContent = String(active);
+          document.getElementById("stat-blocked").textContent = String(blocked);
+          document.getElementById("stat-done").textContent = `${done} / ${total}`;
+          document.getElementById("progress-fill").style.width = `${percent}%`;
+          document.getElementById("progress-track").setAttribute("aria-valuenow", String(percent));
+          document.getElementById("progress-label").textContent = `${percent} %`;
+
+          const formattedDate = new Intl.DateTimeFormat("fr-FR", {
+            dateStyle: "long",
+            timeZone: "Europe/Paris",
+          }).format(new Date(`${roadmap.updatedAt}T12:00:00+01:00`));
+          document.getElementById("updated-at").textContent = `Roadmap mise à jour le ${formattedDate}`;
+        }
+
+        function renderBoard() {
+          const query = normalize(elements.search.value.trim());
+          const product = elements.product.value;
+          const priority = elements.priority.value;
+          const visibleTasks = roadmap.tasks.filter((task) =>
+            taskMatches(task, query, product, priority),
+          );
+          const displayedTasks = elements.hideDone.checked
+            ? visibleTasks.filter((task) => task.status !== "done")
+            : visibleTasks;
+          const visibleStatuses = statusColumns.filter(
+            (column) => !(column.id === "done" && elements.hideDone.checked),
+          );
+
+          elements.board.replaceChildren();
+          elements.resultCount.replaceChildren();
+          elements.resultCount.append(
+            createElement("strong", "", String(displayedTasks.length)),
+            document.createTextNode(
+              ` tâche${displayedTasks.length === 1 ? "" : "s"} correspondante${displayedTasks.length === 1 ? "" : "s"}`,
+            ),
+          );
+
+          for (const column of visibleStatuses) {
+            const tasks = displayedTasks.filter((task) => task.status === column.id);
+            const limit = expanded[column.id] ?? pageSize;
+            const lane = createElement("section", "lane");
+            lane.style.setProperty("--lane-color", column.color);
+            lane.setAttribute("aria-labelledby", `lane-${column.id}`);
+
+            const header = createElement("header", "lane-header");
+            const titleWrap = createElement("div", "lane-title-wrap");
+            titleWrap.append(createElement("span", "lane-dot"));
+            titleWrap.append(createElement("h2", "lane-title", column.label));
+            header.append(titleWrap);
+            header.append(createElement("span", "lane-count", String(tasks.length)));
+            header.querySelector("h2").id = `lane-${column.id}`;
+            lane.append(header);
+
+            const cards = createElement("div", "lane-cards");
+            if (tasks.length === 0) {
+              cards.append(createElement("p", "empty-state", "Aucune tâche dans cette colonne."));
+            } else {
+              for (const task of tasks.slice(0, limit)) cards.append(createCard(task));
+              if (tasks.length > limit) {
+                const more = createElement(
+                  "button",
+                  "more-button",
+                  `Afficher ${Math.min(pageSize, tasks.length - limit)} de plus · ${tasks.length - limit} restantes`,
+                );
+                more.type = "button";
+                more.addEventListener("click", () => {
+                  expanded[column.id] = limit + pageSize;
+                  renderBoard();
+                });
+                cards.append(more);
+              }
+            }
+            lane.append(cards);
+            elements.board.append(lane);
+          }
+
+          if (displayedTasks.length === 0) {
+            const empty = createElement("p", "no-results", "Aucune tâche ne correspond à ces filtres.");
+            elements.board.append(empty);
+          }
+        }
+
+        function resetFilters() {
+          elements.search.value = "";
+          elements.product.value = "all";
+          elements.priority.value = "all";
+          elements.hideDone.checked = true;
+          for (const status of statusColumns) delete expanded[status.id];
+          renderBoard();
+        }
+
+        elements.search.addEventListener("input", renderBoard);
+        elements.product.addEventListener("change", renderBoard);
+        elements.priority.addEventListener("change", renderBoard);
+        elements.hideDone.addEventListener("change", renderBoard);
+        document.getElementById("reset-filters").addEventListener("click", resetFilters);
+
+        renderStats();
+        renderBoard();
+      })();
+    </script>
+  </body>
+</html>

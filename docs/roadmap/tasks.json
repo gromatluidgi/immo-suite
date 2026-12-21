@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-21",
+  "tasks": [
+    {
+      "id": "local-docker-workflow",
+      "title": "Configurer le workflow local Docker et Supabase",
+      "summary": "Ajout des tâches VS Code et des commandes nécessaires pour démarrer les apps avec la stack Supabase locale.",
+      "product": "platform",
+      "area": "foundation",
+      "status": "done",
+      "priority": "unset",
+      "updatedAt": "2026-12-18",
+      "tags": ["docker", "supabase", "vscode"],
+      "acceptance": [
+        "Les applications et Supabase disposent de tâches VS Code.",
+        "Les commandes locales ciblent la stack Supabase locale.",
+        "Le démarrage local et la réinitialisation sont documentés."
+      ],
+      "references": [
+        { "label": "Démarrage local", "href": "../development/getting-started.md" },
+        { "label": "Supabase", "href": "../deployment/supabase.md" }
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "security-commit-gates",
+      "title": "Renforcer les commits et les contrôles de sécurité",
+      "summary": "Husky, commitlint, lint-staged, scan de secrets, audit de dépendances et analyse des workflows en CI.",
+      "product": "platform",
+      "area": "security",
+      "status": "done",
+      "priority": "unset",
+      "updatedAt": "2026-12-18",
+      "tags": ["husky", "conventional-commits", "secretlint", "ci"],
+      "acceptance": [
+        "Les messages de commit sont vérifiés en local et dans la CI.",
+        "Les fichiers préparés passent les contrôles Biome et Secretlint.",
+        "Les dépendances et workflows GitHub Actions ont des contrôles automatisés."
+      ],
+      "references": [
+        { "label": "Qualité et sécurité", "href": "../development/quality-and-security.md" },
+        { "label": "Modèle de sécurité", "href": "../security/security-model.md" }
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "migration-lifecycle",
+      "title": "Automatiser les garde-fous de migration",
+      "summary": "Validation du nom et de l’unicité des migrations, protection de l’historique et vérification sur une base locale propre.",
+      "product": "platform",
+      "area": "foundation",
+      "status": "done",
+      "priority": "unset",
+      "updatedAt": "2026-12-18",
+      "tags": ["postgresql", "migrations", "rls", "ci"],
+      "acceptance": [
+        "Les nouvelles migrations sont validées et les anciennes restent immuables après le point de branche.",
+        "La CI rejoue les migrations, vérifie le schéma et lance les tests pgTAP.",
+        "La procédure locale précise que db:verify réinitialise la base locale."
+      ],
+      "references": [
+        { "label": "Workflow de migrations", "href": "../development/database-migrations.md" },
+        { "label": "Architecture base de données", "href": "../architecture/database.md" }
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "vscode-quality-workspace",
+      "title": "Optimiser VS Code pour le monorepo",
+      "summary": "Formatage Biome à la sauvegarde, TypeScript workspace, exclusions de dossiers générés et tâches de qualité.",
+      "product": "platform",
+      "area": "foundation",
+      "status": "done",
+      "priority": "unset",
+      "updatedAt": "2026-12-19",
+      "tags": ["vscode", "biome", "monorepo"],
+      "acceptance": [
+        "Les fichiers pris en charge sont formatés à la sauvegarde.",
+        "Les dossiers générés sont exclus de la recherche et de la surveillance.",
+        "Le hook de commit formate et lint les fichiers préparés."
+      ],
+      "references": [
+        { "label": "Qualité et sécurité", "href": "../development/quality-and-security.md" },
+        { "label": "Standards d’ingénierie", "href": "../development/engineering-standards.md" }
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "codex-docs-map",
+      "title": "Structurer la documentation pour Codex et les mainteneurs",
+      "summary": "Index des docs, carte du code, index des ADR, règles de maintenance et contrôle des références avant suppression.",
+      "product": "platform",
+      "area": "foundation",
+      "status": "done",
+      "priority": "unset",
+      "updatedAt": "2026-12-19",
+      "tags": ["documentation", "codex", "maintenance"],
+      "acceptance": [
+        "Les parcours de lecture par tâche sont documentés.",
+        "Les sources de vérité et les points d’entrée techniques sont cartographiés.",
+        "Les limites actuelles de détection de code mort sont explicites."
+      ],
+      "references": [
+        { "label": "Index documentaire", "href": "../README.md" },
+        { "label": "Carte du code", "href": "../architecture/code-map.md" }
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "prd-bailory",
+      "title": "Rédiger le PRD de Bailory",
+      "summary": "Définir les utilisateurs, problèmes, périmètre, règles métier, permissions, données et critères d’acceptation de Bailory.",
+      "product": "bailory",
+      "area": "product",
+      "status": "ready",
+      "priority": "unset",
+      "updatedAt": "2026-12-21",
+      "tags": ["prd", "discovery", "rental-management"],
+      "acceptance": [
+        "Le périmètre et les rôles utilisateurs sont validés.",
+        "Les workflows et règles métier prioritaires sont décrits.",
+        "Les besoins de données, permissions, RLS, localisation et tests sont définis.",
+        "Les critères d’acceptation permettent de découper une première verticale."
+      ],
+      "references": [
+        { "label": "Modèle de PRD", "href": "../specs/feature-template.md" },
+        { "label": "Code map", "href": "../architecture/code-map.md" }
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "prd-syndory",
+      "title": "Rédiger le PRD de Syndory",
+      "summary": "Définir les utilisateurs, problèmes, périmètre, règles métier, permissions, données et critères d’acceptation de Syndory.",
+      "product": "syndory",
+      "area": "product",
+      "status": "ready",
+      "priority": "unset",
+      "updatedAt": "2026-12-21",
+      "tags": ["prd", "discovery", "condominium"],
+      "acceptance": [
+        "Le périmètre et les rôles utilisateurs sont validés.",
+        "Les workflows et règles métier prioritaires sont décrits.",
+        "Les besoins de données, permissions, RLS, localisation et tests sont définis.",
+        "Les critères d’acceptation permettent de découper une première verticale."
+      ],
+      "references": [
+        { "label": "Modèle de PRD", "href": "../specs/feature-template.md" },
+        { "label": "Code map", "href": "../architecture/code-map.md" }
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "prd-renovory",
+      "title": "Rédiger le PRD de Renovory",
+      "summary": "Définir les utilisateurs, problèmes, périmètre, règles métier, permissions, données et critères d’acceptation de Renovory.",
+      "product": "renovory",
+      "area": "product",
+      "status": "ready",
+      "priority": "unset",
+      "updatedAt": "2026-12-21",
+      "tags": ["prd", "discovery", "renovation"],
+      "acceptance": [
+        "Le périmètre et les rôles utilisateurs sont validés.",
+        "Les workflows et règles métier prioritaires sont décrits.",
+        "Les besoins de données, permissions, RLS, localisation et tests sont définis.",
+        "Les critères d’acceptation permettent de découper une première verticale."
+      ],
+      "references": [
+        { "label": "Modèle de PRD", "href": "../specs/feature-template.md" },
+        { "label": "Code map", "href": "../architecture/code-map.md" }
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "unused-code-detection",
+      "title": "Évaluer la détection automatisée de code mort",
+      "summary": "Étudier la détection des fichiers, exports et dépendances inutilisés avec une configuration compatible Next.js et les frontières du workspace.",
+      "product": "platform",
+      "area": "quality",
+      "status": "backlog",
+      "priority": "unset",
+      "updatedAt": "2026-12-21",
+      "tags": ["dead-code", "dependencies", "quality"],
+      "acceptance": [
+        "Les limites des règles Biome et TypeScript sont documentées.",
+        "Un outil candidat est évalué sur les apps, packages, exports, routes dynamiques et clés de traduction.",
+        "Les faux positifs sont maîtrisés avant d’ajouter un échec CI."
+      ],
+      "references": [
+        { "label": "Standards d’ingénierie", "href": "../development/engineering-standards.md" },
+        { "label": "Sources de vérité", "href": "../README.md" }
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "authenticated-e2e",
+      "title": "Ajouter une couverture E2E authentifiée isolée",
+      "summary": "Étendre les smoke tests aux parcours protégés sans utiliser de données personnelles ni de projet Supabase de production.",
+      "product": "platform",
+      "area": "quality",
+      "status": "backlog",
+      "priority": "unset",
+      "updatedAt": "2026-12-21",
+      "tags": ["e2e", "auth", "supabase", "tenant-isolation"],
+      "acceptance": [
+        "Un backend de test isolé et reproductible est défini.",
+        "Les parcours authentifiés prioritaires couvrent au moins une frontière d’autorisation.",
+        "Les tests restent déterministes et n’utilisent aucune donnée de production."
+      ],
+      "references": [
+        { "label": "Stratégie de tests", "href": "../development/testing.md" },
+        { "label": "Isolation des tenants", "href": "../security/tenant-isolation.md" }
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "repository-security-settings",
+      "title": "Vérifier les réglages de sécurité du dépôt GitHub",
+      "summary": "Confirmer l’état des alertes Dependabot, du scan de secrets et des règles de protection de branche dans les réglages du dépôt.",
+      "product": "platform",
+      "area": "security",
+      "status": "backlog",
+      "priority": "unset",
+      "updatedAt": "2026-12-21",
+      "tags": ["github", "dependabot", "secret-scanning", "branch-protection"],
+      "acceptance": [
+        "L’état des fonctions activables par les administrateurs est vérifié.",
+        "Les fonctions disponibles sont activées selon les droits et politiques du dépôt.",
+        "Le résultat et les éventuels blocages de permissions sont documentés."
+      ],
+      "references": [
+        { "label": "Sécurité du dépôt", "href": "../security/security-model.md" },
+        { "label": "Politique de sécurité", "href": "../../SECURITY.md" }
+      ],
+      "dependsOn": []
+    }
+  ]
+}

@@ -32,6 +32,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Validate migration files
         run: pnpm db:migrations:check
+      - name: Validate roadmap HTML
+        run: pnpm roadmap:check
       - name: Reject edits to existing migrations
         if: github.event_name == 'pull_request' || github.event_name == 'push'
         env:

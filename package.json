@@ -23,6 +23,8 @@
     "test:integration": "supabase test db",
     "test:e2e": "playwright test",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "roadmap:build": "node tooling/scripts/build-roadmap.mjs",
+    "roadmap:check": "node tooling/scripts/build-roadmap.mjs --check",
     "security:audit": "pnpm audit --audit-level=moderate",
     "security:secrets": "secretlint \"**/*\"",
     "security": "pnpm security:audit && pnpm security:secrets",
