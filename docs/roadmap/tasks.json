@@ -140,12 +140,12 @@
       "updatedAt": "2026-12-21",
       "tags": ["product-direction", "codex", "scope", "onboarding"],
       "acceptance": [
-        "Les objectifs produits et domaines suggérés par le shell sont documentés sans présenter les modules vides comme des fonctionnalités livrées.",
+        "Une page HTML compacte présente les objectifs produits et les domaines suggérés par le shell sans présenter les modules vides comme des fonctionnalités livrées.",
         "Les décisions produit à résoudre dans les PRD et les portes de validation agent/humain sont explicites.",
         "Les références produit et spécification sont intégrées aux instructions et au modèle de PR."
       ],
       "references": [
-        { "label": "Cap produit et onboarding", "href": "../products/README.md" },
+        { "label": "Cap produit et onboarding", "href": "../products/index.html" },
         { "label": "Index documentaire", "href": "../README.md" }
       ],
       "dependsOn": []

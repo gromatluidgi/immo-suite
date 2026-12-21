@@ -14,7 +14,7 @@ e2e/                              Playwright browser checks
 
 Future responsibilities for storage, email, PDF, and test fixtures are documented. Empty placeholder packages are deliberately not included.
 
-The [`documentation index`](docs/README.md) is the starting point for maintainers and Codex. It links the [product overview](docs/products/README.md), [roadmap Kanban](docs/roadmap/index.html), [code map](docs/architecture/code-map.md), task-specific guides, and architecture decisions.
+The [`documentation index`](docs/README.md) is the starting point for maintainers and Codex. It links the [product overview](docs/products/index.html), [roadmap Kanban](docs/roadmap/index.html), [code map](docs/architecture/code-map.md), task-specific guides, and architecture decisions.
 
 ## Local setup
 

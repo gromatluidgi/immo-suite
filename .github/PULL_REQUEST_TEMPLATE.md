@@ -11,7 +11,7 @@
 ## Review checklist
 
 - [ ] I followed the repository engineering standards and checked the relevant app/package instructions.
-- [ ] The change follows the [product overview](../docs/products/README.md) and a linked accepted PRD/spec, or is explicitly a discovery/foundation change; navigation placeholders are not treated as delivered features.
+- [ ] The change follows the [product overview](../docs/products/index.html) and a linked accepted PRD/spec, or is explicitly a discovery/foundation change; navigation placeholders are not treated as delivered features.
 - [ ] Product scope, current behavior, and roadmap status are updated when this change affects them.
 - [ ] I reused existing code where possible and checked that added files, exports, dependencies, translations, and SQL objects have real callers.
 - [ ] Removed code has no static or dynamic references; obsolete docs and translations were updated.
