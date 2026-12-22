@@ -20,3 +20,5 @@ next-env.d.ts
 
 # Skill installers may create local tool-specific links to the canonical .agents/skills files.
 .claude/skills/
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
