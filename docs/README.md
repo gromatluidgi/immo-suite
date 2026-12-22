@@ -11,6 +11,8 @@ This index is the shortest route into the repository for developers and Codex. T
 
 ## Find the right guide
 
+Start with the [architecture overview and glossary](architecture/overview.md), [module boundaries](architecture/monorepo.md) and [authorization matrix](architecture/multi-tenancy.md) to trace a change across layers. For agent setup and maintenance, see the [repository skills](development/quality-and-security.md#repository-skills). The [security model](security/security-model.md) links existing controls to outstanding work.
+
 | Work                                                   | Read first                                                                                                                                                                                       |
 | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Start the apps or local Supabase                       | [Getting started](development/getting-started.md), [environment variables](development/environment-variables.md), [Supabase setup](deployment/supabase.md)                                       |

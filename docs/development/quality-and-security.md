@@ -1,5 +1,27 @@
 # Quality and security workflow
 
+## Repository skills
+
+The root [instructions](../../AGENTS.md) route day-to-day engineering work to eight local guides. Edit those and [product management](../../.agents/skills/product-management/SKILL.md) directly under `.agents/skills/`. Use the repository copies across apps. Each entry point needs a matching folder and YAML name, a precise description and links that resolve from its directory.
+
+| Additional need                                              | Specialist guides                                                                                           |
+| ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Deeper domain modeling or PostgreSQL design                  | `domain-driven-design`, `supabase-postgres-best-practices`                                                  |
+| React performance, component composition or interface review | `vercel-react-best-practices`, `vercel-composition-patterns`, `web-design-guidelines`                       |
+| Interactive browser investigation                            | `playwright-cli` from the pinned `@playwright/cli` package. Keep automated tests under `e2e/`.              |
+| Requested GitHub Actions diagnosis or PR feedback            | `gh-fix-ci`, `gh-address-comments`                                                                          |
+| Explicit security review, threat model or ownership analysis | `security-best-practices`, `security-threat-model`, `security-ownership-map` respectively                   |
+| Authorized operational work                                  | `sentry` for read-only diagnostics if configured, `vercel-deploy` for explicitly requested deployments only |
+
+Installing guidance establishes no provider connection. Confirm the target and authorization before any production access, upload or deployment. Inspect deployment scripts and the exact upload contents, especially ignored credentials and local files. Follow the [per-app deployment guide](../deployment/vercel.md). Never send the whole workspace to a fallback service.
+
+### Maintaining the inventory
+
+1. Run `pnpm exec skills list` after the frozen dependency install. The local guides and Playwright CLI instructions are outside [skills-lock.json](../../skills-lock.json) and can appear as untracked in this listing. Git tracks their source.
+2. For a third-party update, use `pnpm exec skills check` with network access. Review the intended upstream revision, license, instructions, executable files and permissions before accepting a change. Use the project-scoped CLI, for example `pnpm exec skills add vercel-labs/agent-skills --skill vercel-composition-patterns -a codex`. Refresh Playwright guidance with `pnpm exec playwright-cli install --skills=agents` when updating its package.
+3. Review the actual diff, including new files. Keep each GitHub skill with its source path, commit and content hash in the lock. Preserve upstream bytes. Biome skips formatting the listed vendor guides and metadata, and exempts just the two GitHub agent icons from its SVG title rule. Local guides, app accessibility lint and secret scanning remain in scope.
+4. Validate edited local guides with the skill creator's `quick_validate.py`, check links and discovery, then run formatting, lint and secret checks. Review the instructions and locks together with the source. Automated integrity checks and required human review are tracked on the [board](../roadmap/index.html).
+
 ## Local checks
 
 Install dependencies with `pnpm install` to install the Husky hooks.

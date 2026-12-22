@@ -866,7 +866,7 @@
 
     <script id="roadmap-data" type="application/json">{
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-22",
   "tasks": [
     {
       "id": "local-docker-workflow",
@@ -1187,12 +1187,12 @@
     {
       "id": "authenticated-e2e",
       "title": "Ajouter une couverture E2E authentifiée isolée",
-      "summary": "Étendre les smoke tests aux parcours protégés sans utiliser de données personnelles ni de projet Supabase de production.",
+      "summary": "Compléter les tests publics des trois apps par des parcours connectés sur Supabase local.",
       "product": "platform",
       "area": "quality",
       "status": "backlog",
       "priority": "unset",
-      "updatedAt": "2026-12-21",
+      "updatedAt": "2026-12-22",
       "tags": [
         "e2e",
         "auth",
@@ -1200,9 +1200,9 @@
         "tenant-isolation"
       ],
       "acceptance": [
-        "Un backend de test isolé et reproductible est défini.",
-        "Les parcours authentifiés prioritaires couvrent au moins une frontière d’autorisation.",
-        "Les tests restent déterministes et n’utilisent aucune donnée de production."
+        "Un projet local jetable fournit deux organisations et des comptes synthétiques aux rôles distincts. La suite refuse une cible distante.",
+        "Playwright couvre connexion, sélection d’organisation, refus d’un accès hors périmètre et déconnexion sur les trois apps.",
+        "La CI recrée les données à chaque exécution, conserve les smoke tests publics et protège les traces de session."
       ],
       "references": [
         {
@@ -1210,7 +1210,7 @@
           "href": "../development/testing.md"
         },
         {
-          "label": "Isolation des tenants",
+          "label": "Isolation des organisations",
           "href": "../security/tenant-isolation.md"
         }
       ],
@@ -1218,13 +1218,13 @@
     },
     {
       "id": "repository-security-settings",
-      "title": "Vérifier les réglages de sécurité du dépôt GitHub",
-      "summary": "Confirmer l’état des alertes Dependabot, du scan de secrets et des règles de protection de branche dans les réglages du dépôt.",
+      "title": "Vérifier et protéger la branche principale sur GitHub",
+      "summary": "Établir l’état effectif des contrôles distants et conditionner la fusion aux revues et vérifications convenues.",
       "product": "platform",
       "area": "security",
       "status": "backlog",
       "priority": "unset",
-      "updatedAt": "2026-12-21",
+      "updatedAt": "2026-12-22",
       "tags": [
         "github",
         "dependabot",
@@ -1232,21 +1232,729 @@
         "branch-protection"
       ],
       "acceptance": [
-        "L’état des fonctions activables par les administrateurs est vérifié.",
-        "Les fonctions disponibles sont activées selon les droits et politiques du dépôt.",
-        "Le résultat et les éventuels blocages de permissions sont documentés."
+        "Un relevé daté distingue réglages actifs, indisponibles et non vérifiables pour les alertes Dependabot, le scan des secrets et la protection au push.",
+        "Les règles convenues imposent une PR, la revue humaine des chemins sensibles et les contrôles qualité, intégration, E2E et sécurité. Les exceptions et droits de contournement sont documentés.",
+        "Un essai autorisé confirme le blocage d’une fusion sans validation puis le passage avec les preuves attendues. Toute limite de droits ou de forfait est consignée."
       ],
       "references": [
         {
-          "label": "Sécurité du dépôt",
+          "label": "Contrôles de sécurité",
           "href": "../security/security-model.md"
         },
         {
-          "label": "Politique de sécurité",
+          "label": "Signalement privé",
+          "href": "../../SECURITY.md"
+        }
+      ],
+      "dependsOn": [
+        "sensitive-code-review"
+      ]
+    },
+    {
+      "id": "agent-guidance",
+      "title": "Installer les guides de travail communs aux agents",
+      "summary": "Relier les huit skills internes et les compléments adaptés au dépôt aux instructions et à la documentation d’architecture.",
+      "product": "platform",
+      "area": "foundation",
+      "status": "done",
+      "priority": "unset",
+      "updatedAt": "2026-12-22",
+      "tags": [
+        "codex",
+        "skills",
+        "documentation"
+      ],
+      "acceptance": [
+        "Les huit guides métier et ingénierie ont un déclencheur précis, une entrée valide et sont détectés par le CLI.",
+        "Les sept compléments GitHub, Vercel, sécurité et diagnostic ont une révision et une empreinte vérifiables.",
+        "Les instructions renvoient aux frontières et contrôles existants. Les écarts de protection ont des cartes distinctes."
+      ],
+      "references": [
+        {
+          "label": "Consignes centrales",
+          "href": "../../AGENTS.md"
+        },
+        {
+          "label": "Qualité et sécurité",
+          "href": "../development/quality-and-security.md"
+        },
+        {
+          "label": "Architecture et vocabulaire",
+          "href": "../architecture/overview.md"
+        }
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "architecture-boundaries-ci",
+      "title": "Faire respecter les dépendances en CI",
+      "summary": "Détecter les imports privés, les cycles et les dépendances serveur accessibles depuis le navigateur.",
+      "product": "platform",
+      "area": "foundation",
+      "status": "backlog",
+      "priority": "unset",
+      "updatedAt": "2026-12-22",
+      "tags": [
+        "architecture",
+        "dependencies",
+        "ci"
+      ],
+      "acceptance": [
+        "Les règles couvrent apps, exports publics, sens des imports entre packages et indépendance du domaine lorsqu’il existe.",
+        "Des cas isolés vérifient un cycle, un import privé et une réexportation serveur côté client, ainsi qu’un chemin valide.",
+        "La vérification locale et en CI indique le chemin fautif. Les exceptions liées à Next.js sont expliquées et testées."
+      ],
+      "references": [
+        {
+          "label": "Frontières des modules",
+          "href": "../architecture/monorepo.md"
+        },
+        {
+          "label": "Carte du code",
+          "href": "../architecture/code-map.md"
+        }
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "sensitive-code-review",
+      "title": "Exiger une revue humaine des changements sensibles",
+      "summary": "Identifier les responsables réels des fichiers qui gouvernent les agents, la CI, les droits et la persistance.",
+      "product": "platform",
+      "area": "security",
+      "status": "backlog",
+      "priority": "unset",
+      "updatedAt": "2026-12-22",
+      "tags": [
+        "github",
+        "codeowners",
+        "review"
+      ],
+      "acceptance": [
+        "Les responsables et remplaçants sont confirmés avec les mainteneurs et leurs droits de revue vérifiés.",
+        "CODEOWNERS couvre son propre fichier, les AGENTS.md, les skills et verrous, les workflows, les configurations de sécurité, auth, accès DB et migrations.",
+        "Une PR de contrôle vérifie la sélection des réviseurs, y compris pour un fichier nouvellement créé. La règle de fusion est suivie séparément."
+      ],
+      "references": [
+        {
+          "label": "Qualité et sécurité",
+          "href": "../development/quality-and-security.md"
+        },
+        {
+          "label": "Consignes centrales",
+          "href": "../../AGENTS.md"
+        }
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "agent-sandbox",
+      "title": "Vérifier le confinement des agents et de leurs outils",
+      "summary": "Définir les droits minimaux de lecture, d’écriture, de réseau et d’exécution pour les environnements de travail utilisés.",
+      "product": "platform",
+      "area": "security",
+      "status": "backlog",
+      "priority": "unset",
+      "updatedAt": "2026-12-22",
+      "tags": [
+        "codex",
+        "sandbox",
+        "permissions"
+      ],
+      "acceptance": [
+        "Une matrice par environnement distingue les accès nécessaires, les répertoires sensibles et les actions soumises à autorisation.",
+        "Des essais avec fichiers et secrets fictifs confirment les restrictions hors espace de travail et les limites d’envoi externe.",
+        "La procédure décrit les exceptions temporaires, leur retrait et le traitement d’une instruction non fiable dans une PR ou un outil."
+      ],
+      "references": [
+        {
+          "label": "Consignes centrales",
+          "href": "../../AGENTS.md"
+        },
+        {
+          "label": "Contrôles de sécurité",
+          "href": "../security/security-model.md"
+        }
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "skill-integrity-ci",
+      "title": "Contrôler l’intégrité des skills dans la CI",
+      "summary": "Détecter une modification inattendue d’un guide tiers ou la perte d’un guide local sans exécuter de script téléchargé.",
+      "product": "platform",
+      "area": "security",
+      "status": "backlog",
+      "priority": "unset",
+      "updatedAt": "2026-12-22",
+      "tags": [
+        "skills",
+        "ci",
+        "supply-chain"
+      ],
+      "acceptance": [
+        "Le contrôle distingue guides locaux, instructions fournies par Playwright et sources GitHub verrouillées.",
+        "Il vérifie noms, descriptions, chemins et références locales des guides internes puis révisions et empreintes des sources tierces.",
+        "Une copie altérée et une entrée manquante échouent de manière explicite. Le processus de mise à jour est reproductible depuis un clone propre."
+      ],
+      "references": [
+        {
+          "label": "Qualité et sécurité",
+          "href": "../development/quality-and-security.md"
+        },
+        {
+          "label": "Verrouillage des skills",
+          "href": "../../skills-lock.json"
+        }
+      ],
+      "dependsOn": [
+        "agent-guidance"
+      ]
+    },
+    {
+      "id": "dependency-maintenance",
+      "title": "Vérifier le suivi des mises à jour et alertes",
+      "summary": "Confirmer que Renovate traite les dépendances pnpm et les actions épinglées, en complément de l’audit des avis de sécurité.",
+      "product": "platform",
+      "area": "security",
+      "status": "backlog",
+      "priority": "unset",
+      "updatedAt": "2026-12-22",
+      "tags": [
+        "renovate",
+        "dependencies",
+        "ci"
+      ],
+      "acceptance": [
+        "Une exécution autorisée ou un diagnostic à blanc établit la couverture du catalogue, des verrous et des SHA GitHub Actions.",
+        "Les alertes de dépendances ont un circuit de qualification, de correction et de suivi des exceptions. Les doublons entre robots sont évités.",
+        "Une mise à jour représentative conserve une installation figée et passe les vérifications applicables avant fusion."
+      ],
+      "references": [
+        {
+          "label": "Configuration Renovate",
+          "href": "../../renovate.json"
+        },
+        {
+          "label": "Qualité et sécurité",
+          "href": "../development/quality-and-security.md"
+        }
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "secret-history-scan",
+      "title": "Étendre la détection des secrets à l’historique Git",
+      "summary": "Compléter Secretlint sur les fichiers courants par un contrôle de l’historique et des nouvelles révisions avec Gitleaks ou un équivalent.",
+      "product": "platform",
+      "area": "security",
+      "status": "backlog",
+      "priority": "unset",
+      "updatedAt": "2026-12-22",
+      "tags": [
+        "secrets",
+        "git",
+        "ci"
+      ],
+      "acceptance": [
+        "Un premier examen couvre l’historique accessible. Les PR sont contrôlées sur leur plage de commits, y compris pour un secret supprimé ensuite.",
+        "Une fixture synthétique vérifie le blocage et le masquage dans les sorties et artefacts.",
+        "La procédure privée couvre révocation, rotation, qualification des faux positifs et suivi des exceptions."
+      ],
+      "references": [
+        {
+          "label": "Qualité et sécurité",
+          "href": "../development/quality-and-security.md"
+        },
+        {
+          "label": "Signalement privé",
           "href": "../../SECURITY.md"
         }
       ],
       "dependsOn": []
+    },
+    {
+      "id": "source-security-analysis",
+      "title": "Analyser le code applicatif en CI",
+      "summary": "Compléter zizmor, limité aux workflows, par une analyse statique des sources TypeScript avec CodeQL, Semgrep ou un équivalent adapté.",
+      "product": "platform",
+      "area": "security",
+      "status": "backlog",
+      "priority": "unset",
+      "updatedAt": "2026-12-22",
+      "tags": [
+        "sast",
+        "typescript",
+        "ci"
+      ],
+      "acceptance": [
+        "Le choix documente couverture, permissions, coût et prise en charge du monorepo. Les sources applicatives et packages partagés sont analysés.",
+        "Une fixture synthétique confirme la remontée d’un constat. La CI applique les critères de blocage convenus sans exposer de secrets.",
+        "Les constats existants sont qualifiés, les exceptions justifiées et les nouvelles vérifications intégrées aux règles de fusion."
+      ],
+      "references": [
+        {
+          "label": "Workflow de sécurité",
+          "href": "../../.github/workflows/security.yml"
+        },
+        {
+          "label": "Contrôles de sécurité",
+          "href": "../security/security-model.md"
+        }
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "authorization-contract",
+      "title": "Aligner les droits entre applications et API de données",
+      "summary": "Distinguer compte partagé, gestion de l’organisation et accès produit. Confirmer les décisions de rôle encore ouvertes.",
+      "product": "platform",
+      "area": "security",
+      "status": "inbox",
+      "priority": "unset",
+      "updatedAt": "2026-12-22",
+      "tags": [
+        "auth",
+        "entitlement",
+        "rls",
+        "permissions"
+      ],
+      "acceptance": [
+        "La matrice validée couvre les quatre rôles, les opérations par ressource et les trois produits, dont la portée de manage_organization face à la politique SQL de mise à jour.",
+        "Les opérations protégées vérifient identité, appartenance, activation du produit et droit sur la ressource. L’accès direct à l’API conserve les mêmes restrictions applicables.",
+        "Des tests couvrent rôle insuffisant, produit désactivé, révocation, membre de deux organisations et création initiale sans organisation."
+      ],
+      "references": [
+        {
+          "label": "Accès et organisations",
+          "href": "../architecture/multi-tenancy.md"
+        },
+        {
+          "label": "Isolation des organisations",
+          "href": "../security/tenant-isolation.md"
+        }
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "workspace-session-lifecycle",
+      "title": "Fiabiliser la sélection d’organisation et la session",
+      "summary": "Vérifier le parcours connecté lorsque le cookie manque, devient périmé ou que la session change.",
+      "product": "platform",
+      "area": "foundation",
+      "status": "backlog",
+      "priority": "unset",
+      "updatedAt": "2026-12-22",
+      "tags": [
+        "auth",
+        "cookies",
+        "nextjs"
+      ],
+      "acceptance": [
+        "Un test reproduit la première visite, une sélection périmée, une révocation et le cas sans organisation avec les trois apps.",
+        "La sélection et le nettoyage du cookie ont lieu dans un contexte Next.js autorisant l’écriture. Le rendu ne déclenche ni boucle de connexion ni fuite de données.",
+        "Le parcours de récupération du mot de passe, les callbacks invalides et la déconnexion sont vérifiés avec des comptes locaux."
+      ],
+      "references": [
+        {
+          "label": "Authentification",
+          "href": "../architecture/authentication.md"
+        },
+        {
+          "label": "Accès et organisations",
+          "href": "../architecture/multi-tenancy.md"
+        }
+      ],
+      "dependsOn": [
+        "authenticated-e2e"
+      ]
+    },
+    {
+      "id": "owner-invariant-concurrency",
+      "title": "Garantir la présence d’un propriétaire sous concurrence",
+      "summary": "Prouver que chaque organisation existante conserve un propriétaire lorsque plusieurs appartenances changent ensemble.",
+      "product": "platform",
+      "area": "security",
+      "status": "backlog",
+      "priority": "unset",
+      "updatedAt": "2026-12-22",
+      "tags": [
+        "postgresql",
+        "concurrency",
+        "owner",
+        "rls"
+      ],
+      "acceptance": [
+        "Des tests sur deux connexions locales synchronisent retraits et rétrogradations, puis contrôlent le résultat des deux transactions et l’état final.",
+        "Les changements d’identité ou d’organisation d’une appartenance suivent une règle explicite qui préserve les droits et le dernier propriétaire.",
+        "Toute correction SQL passe par une migration en avant. Les cas de création, suppression légitime et refus restent couverts par db:verify."
+      ],
+      "references": [
+        {
+          "label": "Isolation des organisations",
+          "href": "../security/tenant-isolation.md"
+        },
+        {
+          "label": "Migrations",
+          "href": "../development/database-migrations.md"
+        }
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "database-access-contracts",
+      "title": "Tester les deux chemins d’accès aux données",
+      "summary": "Prouver l’isolation avec le JWT de l’API et une connexion Drizzle restreinte sur une base jetable.",
+      "product": "platform",
+      "area": "foundation",
+      "status": "backlog",
+      "priority": "unset",
+      "updatedAt": "2026-12-22",
+      "tags": [
+        "supabase",
+        "drizzle",
+        "rls",
+        "integration"
+      ],
+      "acceptance": [
+        "Des fixtures synthétiques comparent les lectures et écritures permises et refusées par rôle, dont les accès directs aux RPC, aux préférences et au journal d’audit.",
+        "Le rôle applicatif effectif est non propriétaire, sans privilège de contournement. Une transaction terminée ou annulée ne transmet aucune identité à la suivante.",
+        "Les tests vérifient le refus sans identité, les droits après révocation et le cloisonnement entre organisations. La CI exécute ces scénarios sur la stack locale."
+      ],
+      "references": [
+        {
+          "label": "Architecture de données",
+          "href": "../architecture/database.md"
+        },
+        {
+          "label": "Isolation des organisations",
+          "href": "../security/tenant-isolation.md"
+        }
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "auth-abuse-controls",
+      "title": "Limiter les abus sur les entrées publiques",
+      "summary": "Inventorier les limites déjà fournies par Supabase et compléter celles de connexion, récupération et création d’organisation.",
+      "product": "platform",
+      "area": "security",
+      "status": "backlog",
+      "priority": "unset",
+      "updatedAt": "2026-12-22",
+      "tags": [
+        "auth",
+        "rate-limiting",
+        "monitoring"
+      ],
+      "acceptance": [
+        "Les limites par opération, leur périmètre, la réponse en cas de dépassement et le comportement en cas de panne sont définis et testés localement.",
+        "Les réponses ne révèlent pas l’existence d’un compte. Des essais contrôlés vérifient le refus puis le retour au fonctionnement normal.",
+        "Les refus anormaux produisent un signal exploitable sans identifiant sensible, jeton ou mot de passe."
+      ],
+      "references": [
+        {
+          "label": "Authentification",
+          "href": "../architecture/authentication.md"
+        },
+        {
+          "label": "Contrôles de sécurité",
+          "href": "../security/security-model.md"
+        }
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "browser-security-policy",
+      "title": "Durcir les frontières HTTP des trois apps",
+      "summary": "Compléter les en-têtes existants et vérifier les protections XSS, CSRF, redirections et caches des parcours privés.",
+      "product": "platform",
+      "area": "security",
+      "status": "backlog",
+      "priority": "unset",
+      "updatedAt": "2026-12-22",
+      "tags": [
+        "csp",
+        "csrf",
+        "xss",
+        "nextjs"
+      ],
+      "acceptance": [
+        "Une CSP compatible avec le rendu Next.js est évaluée en observation puis appliquée et vérifiée sur les trois builds, y compris les thèmes et l’authentification.",
+        "Les mutations par cookie vérifient l’origine attendue selon le canal. Les callbacks et redirections restent locaux après normalisation de l’URL.",
+        "Les tests couvrent une origine refusée, les en-têtes et l’absence de contenu privé réutilisé après changement de compte ou d’organisation."
+      ],
+      "references": [
+        {
+          "label": "Contrôles de sécurité",
+          "href": "../security/security-model.md"
+        },
+        {
+          "label": "Authentification",
+          "href": "../architecture/authentication.md"
+        }
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "environment-isolation",
+      "title": "Vérifier l’isolement des environnements et des secrets",
+      "summary": "Comparer la configuration effective de chaque app et de Supabase aux règles local, Preview et Production.",
+      "product": "platform",
+      "area": "operations",
+      "status": "backlog",
+      "priority": "unset",
+      "updatedAt": "2026-12-22",
+      "tags": [
+        "vercel",
+        "supabase",
+        "environments",
+        "least-privilege"
+      ],
+      "acceptance": [
+        "Une matrice expurgée identifie cibles, domaines autorisés, variables publiques et privées, rôles applicatifs et accès de migration.",
+        "Les previews et la CI ne peuvent pas accéder aux données ou clés de production. Les droits administratifs, l’authentification renforcée et la révocation sont contrôlés.",
+        "Un test sur cible isolée détecte une configuration croisée. Les réglages distants non vérifiables restent explicitement ouverts."
+      ],
+      "references": [
+        {
+          "label": "Environnements",
+          "href": "../deployment/environments.md"
+        },
+        {
+          "label": "Déploiements",
+          "href": "../deployment/vercel.md"
+        },
+        {
+          "label": "Supabase",
+          "href": "../deployment/supabase.md"
+        }
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "backup-restore-drill",
+      "title": "Tester la restauration après perte de données",
+      "summary": "Définir la perte de données et la durée d’interruption acceptables, puis vérifier la reprise sur un environnement jetable.",
+      "product": "platform",
+      "area": "operations",
+      "status": "inbox",
+      "priority": "unset",
+      "updatedAt": "2026-12-22",
+      "tags": [
+        "backup",
+        "restore",
+        "postgresql"
+      ],
+      "acceptance": [
+        "Les objectifs de reprise, la rétention, les accès et les limites de la solution de sauvegarde sont documentés et validés.",
+        "Un jeu synthétique est sauvegardé puis restauré dans une cible distincte sans données réelles. La durée et l’écart aux objectifs sont mesurés.",
+        "Les contrôles après restauration couvrent migrations, références, rôles, RLS et accès applicatifs. Le compte rendu décrit les écarts et la procédure reproductible."
+      ],
+      "references": [
+        {
+          "label": "Architecture de données",
+          "href": "../architecture/database.md"
+        },
+        {
+          "label": "Environnements",
+          "href": "../deployment/environments.md"
+        }
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "release-rehearsal",
+      "title": "Répéter une livraison compatible entre les trois apps",
+      "summary": "Tester hors production la séquence de migration et de déploiement indépendant des applications.",
+      "product": "platform",
+      "area": "operations",
+      "status": "backlog",
+      "priority": "unset",
+      "updatedAt": "2026-12-22",
+      "tags": [
+        "release",
+        "migrations",
+        "rollback"
+      ],
+      "acceptance": [
+        "La procédure vérifie cible, sauvegarde et validations avant migration, avec des droits distincts des builds Vercel.",
+        "Une répétition sur données synthétiques démontre la coexistence des versions avant et après bascule, avec contrôles de santé et d’isolation.",
+        "Une interruption simulée permet de choisir et vérifier retour applicatif, correction SQL en avant ou restauration selon l’état atteint."
+      ],
+      "references": [
+        {
+          "label": "Migrations",
+          "href": "../development/database-migrations.md"
+        },
+        {
+          "label": "Déploiements",
+          "href": "../deployment/vercel.md"
+        }
+      ],
+      "dependsOn": [
+        "environment-isolation",
+        "backup-restore-drill"
+      ]
+    },
+    {
+      "id": "incident-response",
+      "title": "Détecter et traiter un incident de sécurité",
+      "summary": "Rendre les erreurs serveur et les refus anormaux exploitables sans collecter de données privées inutiles.",
+      "product": "platform",
+      "area": "operations",
+      "status": "backlog",
+      "priority": "unset",
+      "updatedAt": "2026-12-22",
+      "tags": [
+        "observability",
+        "logs",
+        "incident-response"
+      ],
+      "acceptance": [
+        "Les signaux minimaux, la corrélation des événements, les règles de masquage et les limites de conservation sont testés sur des données fictives.",
+        "Un parcours d’alerte et de signalement privé couvre indisponibilité, activité suspecte, fuite de secret et erreur d’isolation.",
+        "Un exercice hors production valide détection, confinement, rotation, retour au service et compte rendu expurgé."
+      ],
+      "references": [
+        {
+          "label": "Signalement privé",
+          "href": "../../SECURITY.md"
+        },
+        {
+          "label": "Confidentialité",
+          "href": "../security/data-privacy.md"
+        }
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "privacy-lifecycle",
+      "title": "Définir le cycle de vie des données personnelles",
+      "summary": "Cadrer les profils, appartenances, invitations, journaux et sauvegardes avant l’utilisation de données réelles.",
+      "product": "platform",
+      "area": "foundation",
+      "status": "inbox",
+      "priority": "unset",
+      "updatedAt": "2026-12-22",
+      "tags": [
+        "privacy",
+        "retention",
+        "data"
+      ],
+      "acceptance": [
+        "L’inventaire relie chaque donnée à sa finalité, ses destinataires, son hébergement et les prestataires concernés.",
+        "Les règles de conservation, export, rectification et suppression sont validées, y compris pour les journaux, sauvegardes et comptes multi-organisations.",
+        "Les demandes sont répétées sur données fictives en vérifiant identité, périmètre et absence de divulgation à un autre tenant. Les validations de confidentialité nécessaires sont consignées."
+      ],
+      "references": [
+        {
+          "label": "Confidentialité",
+          "href": "../security/data-privacy.md"
+        },
+        {
+          "label": "Isolation des organisations",
+          "href": "../security/tenant-isolation.md"
+        }
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "private-file-controls",
+      "title": "Définir les prérequis du premier dépôt de documents",
+      "summary": "Conditionner toute future ouverture du stockage à des protections vérifiables, sans créer de package à vide.",
+      "product": "platform",
+      "area": "security",
+      "status": "inbox",
+      "priority": "unset",
+      "updatedAt": "2026-12-22",
+      "tags": [
+        "storage",
+        "malware",
+        "privacy"
+      ],
+      "acceptance": [
+        "La première spécification de fichiers précise types, tailles, contrôle du contenu, quarantaine, analyse antimalware et conduite en cas d’indisponibilité.",
+        "Le stockage privé, les clés par organisation et les autorisations de lecture, modification, suppression et partage temporaire sont testés.",
+        "Des tests prouvent le refus inter-organisations, l’expiration des liens et le respect de la politique de conservation."
+      ],
+      "references": [
+        {
+          "label": "Confidentialité",
+          "href": "../security/data-privacy.md"
+        },
+        {
+          "label": "Contrôles de sécurité",
+          "href": "../security/security-model.md"
+        }
+      ],
+      "dependsOn": [
+        "privacy-lifecycle"
+      ]
+    },
+    {
+      "id": "security-assessment",
+      "title": "Préparer la revue de sécurité avant ouverture",
+      "summary": "Formaliser les menaces du socle et cadrer une revue indépendante avant exposition de données sensibles.",
+      "product": "platform",
+      "area": "security",
+      "status": "inbox",
+      "priority": "unset",
+      "updatedAt": "2026-12-22",
+      "tags": [
+        "threat-model",
+        "review",
+        "security"
+      ],
+      "acceptance": [
+        "Le modèle de menaces relie actifs, frontières de confiance, risques, contrôles et preuves pour les trois apps, Supabase et la chaîne de livraison.",
+        "Le périmètre et l’autorisation d’une revue indépendante sont définis, avec environnement isolé et canal privé pour les constats.",
+        "Les corrections sont vérifiées et les risques résiduels font l’objet d’une décision explicite avant ouverture."
+      ],
+      "references": [
+        {
+          "label": "Contrôles de sécurité",
+          "href": "../security/security-model.md"
+        },
+        {
+          "label": "Signalement privé",
+          "href": "../../SECURITY.md"
+        }
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "shell-accessibility",
+      "title": "Vérifier l’accessibilité et les langues du socle partagé",
+      "summary": "Prévenir les régressions des formulaires d’accès et de la navigation commune aux trois produits.",
+      "product": "platform",
+      "area": "quality",
+      "status": "backlog",
+      "priority": "unset",
+      "updatedAt": "2026-12-22",
+      "tags": [
+        "accessibility",
+        "i18n",
+        "playwright"
+      ],
+      "acceptance": [
+        "Les parcours clavier, le focus, les messages d’erreur et les libellés accessibles sont vérifiés en français et en anglais.",
+        "Les tests couvrent différentes largeurs, les thèmes clair et sombre et la réduction des animations. Les vérifications manuelles sont identifiées.",
+        "Une vérification reproductible signale les traductions manquantes et les régressions automatisables dans le shell partagé."
+      ],
+      "references": [
+        {
+          "label": "Système de design",
+          "href": "../architecture/design-system.md"
+        },
+        {
+          "label": "Stratégie de tests",
+          "href": "../development/testing.md"
+        }
+      ],
+      "dependsOn": [
+        "authenticated-e2e"
+      ]
     }
   ]
 }</script>

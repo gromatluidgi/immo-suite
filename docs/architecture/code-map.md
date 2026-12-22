@@ -40,7 +40,7 @@ Use the public exports in each package's `package.json`; do not import a private
 
 ## Authentication and data flow
 
-Protected data operations follow this flow; public sign-in routes have a narrower action path.
+Required flow for a protected product operation. The current shell checks identity and membership. See the [authorization matrix](multi-tenancy.md) for the controls each path actually calls.
 
 ```mermaid
 flowchart LR
@@ -51,15 +51,20 @@ flowchart LR
   Auth --> Check[Check membership, role, entitlement]
   Check --> API[Supabase API with user JWT]
   API --> RLS[PostgreSQL constraints and RLS]
-  Server[Trusted server code] --> DB[withUserDatabase]
+  Check -. optional .-> DB[withUserDatabase]
   DB --> Restricted[Restricted DATABASE_URL role]
   Restricted --> RLS
 ```
 
-- `packages/auth/src/server.ts` calls `auth.getUser()` and rechecks membership for active organization, role, and application access. The active-organization cookie is a selector, not proof of permission.
+- `packages/auth/src/server.ts` exposes separate identity, membership, permission and product checks. An active-organization cookie selects a candidate. The caller must enforce every applicable check.
 - User-scoped Supabase data operations carry the authenticated JWT so PostgreSQL RLS evaluates the user context.
 - Optional Drizzle work goes through `packages/db/src/index.ts`: it validates the trusted user ID, starts a transaction, rejects superuser/BYPASSRLS roles, and sets a transaction-local identity. `DATABASE_URL` must be a restricted role.
 - `supabase/migrations/` is the canonical applied SQL, including RLS, grants, triggers, and functions. Drizzle schema declarations are query metadata; generated SQL in `packages/db/drizzle-drafts/` is review material only.
+
+## Agent and planning entry points
+
+- [Root instructions](../../AGENTS.md) route work to `.agents/skills/<name>/SKILL.md`. [Inventory and maintenance](../development/quality-and-security.md#repository-skills) distinguish local sources, Playwright and locked GitHub guides.
+- [Roadmap data](../roadmap/tasks.json) and `docs/roadmap/index.template.html` feed [the generator](../../tooling/scripts/build-roadmap.mjs). Follow the [update guide](../roadmap/README.md).
 
 ## Tests and operational checks
 
