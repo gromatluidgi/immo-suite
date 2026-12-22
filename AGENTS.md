@@ -40,7 +40,7 @@ Do not create empty packages for future integrations. Storage, email, PDF, billi
 ## Coding conventions
 
 - Start with the [documentation index](docs/README.md), [product overview](docs/products/index.html), repository [engineering standards](docs/development/engineering-standards.md), and target app's `AGENTS.md` before product implementation. For a substantial product change, find its accepted PRD/spec and roadmap item; navigation entries are not feature requirements. If user, workflow, business rule, permission, or scope is still a product decision, document options and get the decision before implementing code that depends on it. Consult installed Next.js guides under `node_modules/next/dist/docs/`, resolved from the target app; pnpm may not expose `next` from the workspace root.
-- For product discovery, strategy, PRDs, prioritization, roadmaps, launches, or outcome measurement, follow the `product-management` skill in `tooling/skills/product-management/SKILL.md` (also installed for Codex). It supplements and does not override these repository rules.
+- For product discovery, strategy, PRDs, prioritization, roadmaps, launches, or outcome measurement, follow the `product-management` skill in `.agents/skills/product-management/SKILL.md`. It supplements and does not override these repository rules.
 - Keep TypeScript strict, including `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`.
 - Use Zod at every untrusted input boundary. Keep errors generic when provider responses might reveal account existence or internal details.
 - Use explicit types, avoid `any`, `@ts-ignore`, unjustified assertions, and non-null assertions.

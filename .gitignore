@@ -17,3 +17,6 @@ supabase/.branches/
 *.log
 next-env.d.ts
 *.tsbuildinfo
+
+# Skill installers may create local tool-specific links to the canonical .agents/skills files.
+.claude/skills/

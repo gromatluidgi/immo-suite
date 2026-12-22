@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "domain-driven-design": {
+      "commit": "a060189f9381540537d899f44761ed08e5e7fa53",
+      "computedHash": "0f25f965b072a450ea1a0f408e0b50da4bb09256e4f37420fdde23284e7dbd55",
+      "skillPath": "domain-driven-design/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
