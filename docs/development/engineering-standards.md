@@ -2,6 +2,21 @@
 
 These standards apply across the monorepo. App-specific `AGENTS.md` files may add stricter rules. For architectural changes, record the decision in an ADR before implementation or include the ADR with the change.
 
+## Applying the development doctrine
+
+Use the [development doctrine (French)](development-doctrine.md) for design and review. It can be copied to another repository on its own. The following mapping applies its principles to Immo Suite under [ADR-010](../adr/ADR-010-modular-design.md).
+
+| Design concern             | Local convention                                                                                                                                                                                                                                     |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Deployment and ownership   | Each Next.js app evolves as a modular monolith with its own deployment. Keep vertical slices in `apps/<product>/src/features/<feature>`. Share code through explicit `@immo/*` exports.                                                              |
+| Module design              | Start with the smallest feature that protects its invariants. Introduce domain rules, use cases, narrow ports and manually wired adapters as complexity warrants. Keep framework and persistence imports out of isolated domain rules and use cases. |
+| Entry points               | Prefer Server Components. Treat Server Actions and Route Handlers as public inputs. Validate with Zod and enforce access on the server for every protected read and mutation.                                                                        |
+| Identity and authorization | Use `@immo/auth` and Supabase `auth.getUser()`. Verify membership, role, application entitlement and resource scope. Any reusable use case must enforce its own policy even when called outside the original route.                                  |
+| Data and concurrency       | Use authenticated Supabase access with PostgreSQL RLS or the restricted `@immo/db` Drizzle wrapper. Scope writes to the verified organization and required resource permissions. Guard competing transitions at write time.                          |
+| Evidence                   | Use strict TypeScript and Biome, Vitest for rules, pgTAP on local Supabase for SQL and RLS, and Playwright for browser flows. Review architectural boundaries explicitly where tooling does not enforce them.                                        |
+
+The order example illustrates a design exercise. The [code map](../architecture/code-map.md) describes the implemented foundation. Follow the [feature development guide](feature-development.md) when adding product behavior.
+
 ## Architecture and dependencies
 
 - Keep product code in its owning app and shared code in an existing `@immo/*` package. Add a package only for a real boundary with a current caller.

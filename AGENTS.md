@@ -6,6 +6,7 @@ This repository is the shared foundation for Bailory (French rental property man
 
 ## Architecture
 
+- Before substantial design work, read the [development doctrine](docs/development/development-doctrine.md) and its [local application](docs/development/engineering-standards.md). Apply the guarantees at the simplest level that fits the feature. Follow the repository's paths, stack, and security rules when adapting the examples.
 - pnpm workspace + Turborepo; Next.js App Router applications live in `apps/*`.
 - Shared source packages use the `@immo/*` namespace. Public exports are declared in each package manifest; do not import private package paths.
 - React Server Components are the default. Keep browser state and interactivity in client components.
