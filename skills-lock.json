@@ -7,10 +7,31 @@
       "source": "wondelai/skills",
       "sourceType": "github"
     },
+    "gh-address-comments": {
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "computedHash": "1132a78ce1d7a0f6500fff8367ed9e51f0197ef423a10ebbaa64f4b70f5241fe",
+      "skillPath": "skills/.curated/gh-address-comments/SKILL.md",
+      "source": "openai/skills",
+      "sourceType": "github"
+    },
+    "gh-fix-ci": {
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "computedHash": "c937071ab3bf10c67ce9ca4152f318de0d9fbb5a24e2652a7e7d5a760bbc31be",
+      "skillPath": "skills/.curated/gh-fix-ci/SKILL.md",
+      "source": "openai/skills",
+      "sourceType": "github"
+    },
     "security-best-practices": {
       "commit": "49f948faa9258a0c61caceaf225e179651397431",
       "computedHash": "f3a018deca655724357a5576d36026b78f174a97094d42d3ef5f7ff08c9c1f27",
       "skillPath": "skills/.curated/security-best-practices/SKILL.md",
+      "source": "openai/skills",
+      "sourceType": "github"
+    },
+    "security-ownership-map": {
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "computedHash": "1d44da34f8809d4a9a94cda4b5e29d20b46817b72c158ee93ddaf58cc1a0cb4f",
+      "skillPath": "skills/.curated/security-ownership-map/SKILL.md",
       "source": "openai/skills",
       "sourceType": "github"
     },
@@ -21,6 +42,13 @@
       "source": "openai/skills",
       "sourceType": "github"
     },
+    "sentry": {
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "computedHash": "baae6af0387641b8d748a7dacf92deec89d301a3f6e1694298cb8489e315e556",
+      "skillPath": "skills/.curated/sentry/SKILL.md",
+      "source": "openai/skills",
+      "sourceType": "github"
+    },
     "supabase-postgres-best-practices": {
       "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
       "computedHash": "3eb972c2d7c818e544e35cc33ea8d7147d4d78ae08142ef40037b0fbac7a2505",
@@ -28,10 +56,31 @@
       "source": "supabase/agent-skills",
       "sourceType": "github"
     },
+    "vercel-composition-patterns": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "b65525acaa709f7565aefd21d5def822cb4169cb1e78cd0e4fef630f084ff088",
+      "skillPath": "skills/composition-patterns/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "vercel-deploy": {
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "computedHash": "4270496a790a494375a425ee4bdf2925c512e9956f7dd6b6531bc944a1a33442",
+      "skillPath": "skills/.curated/vercel-deploy/SKILL.md",
+      "source": "openai/skills",
+      "sourceType": "github"
+    },
     "vercel-react-best-practices": {
       "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
       "computedHash": "5b2570ca07db182833ba721f0f2c4482370a91a2d4b494050c3388fb8efe6a05",
       "skillPath": "skills/react-best-practices/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
       "source": "vercel-labs/agent-skills",
       "sourceType": "github"
     }

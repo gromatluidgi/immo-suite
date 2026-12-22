@@ -13,6 +13,21 @@
     ]
   },
   "formatter": { "enabled": true, "indentStyle": "space", "indentWidth": 2, "lineWidth": 100 },
+  "overrides": [
+    {
+      "includes": [
+        ".agents/skills/{domain-driven-design,playwright-cli,supabase-postgres-best-practices}/**/*.md",
+        ".agents/skills/{security-best-practices,security-threat-model,security-ownership-map}/**/*.{md,yaml}",
+        ".agents/skills/{vercel-composition-patterns,vercel-react-best-practices,web-design-guidelines}/**/*.md",
+        ".agents/skills/{gh-address-comments,gh-fix-ci,sentry,vercel-deploy}/**/*.md"
+      ],
+      "formatter": { "enabled": false }
+    },
+    {
+      "includes": [".agents/skills/{gh-address-comments,gh-fix-ci}/assets/github-small.svg"],
+      "linter": { "rules": { "a11y": { "noSvgWithoutTitle": "off" } } }
+    }
+  ],
   "linter": {
     "enabled": true,
     "rules": {
