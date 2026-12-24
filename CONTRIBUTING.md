@@ -12,7 +12,7 @@ Feature specifications should follow [the template](docs/specs/feature-template.
 
 Search for existing callers before adding code, files, dependencies, exports, or locale strings. Before removal, verify references through package exports, Next.js routes, dynamic lookups, SQL functions/triggers/policies, tests, and localization. Biome catches many unused local symbols; the TypeScript configuration is not a whole-repository dead-code scan, and neither check certifies that whole files, public exports, dependencies, or SQL objects are unused.
 
-`pnpm install` installs the Husky hooks. Use Conventional Commits (`feat(auth): ...`, `fix(db): ...`, `docs: ...`); commitlint checks every message locally and on pull requests. The pre-commit hook formats/lints staged code with Biome and scans staged text files for secrets with Secretlint. See [quality and security](docs/development/quality-and-security.md).
+`pnpm install` installs the Husky hooks. Use Conventional Commits (`feat(auth): ...`, `fix(db): ...`, `docs: ...`); commitlint checks commit messages locally and in CI, and CI applies the same rules to pull request titles. The pre-commit hook formats/lints staged code with Biome and scans staged text files for secrets with Secretlint. The pre-push hook runs `pnpm check`. See [quality and security](docs/development/quality-and-security.md).
 
 VS Code recommends the Biome extension and formats supported source files on save, applies safe fixes, sorts imports, and uses the workspace TypeScript version. Run the `ImmoSuite: Format and lint workspace` task from the Command Palette for a repository-wide pass.
 

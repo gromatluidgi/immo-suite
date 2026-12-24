@@ -54,11 +54,11 @@ Do not create empty packages for future integrations. Storage, email, PDF, billi
 
 - `pnpm dev`: run all apps (ports 3000, 3001, 3002).
 - `pnpm dev:bailory|dev:syndory|dev:renovory`: run one app.
-- `pnpm build`, `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`.
+- `pnpm build`, `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`, `pnpm check`.
 - `pnpm security`: audit dependencies and scan repository files for secrets.
 - `pnpm db:start|db:stop|db:reset|db:seed|db:new|db:lint|db:migrations:list|db:migrations:check|db:verify|db:generate|db:migrate|db:studio`; Supabase CLI and Docker are needed for local database commands. Supabase CLI targets the local stack by default; never add a remote target to local workflow commands. `db:verify` resets the local database, reapplies all migrations, lints application schemas, checks migration history, and runs pgTAP tests. Migrations/reset must never target production.
 - `pnpm install --frozen-lockfile` is the CI dependency install. The committed lockfile is required before CI is considered ready.
-- Git commits use Conventional Commits; Husky/commitlint enforce messages and lint-staged runs Biome and Secretlint on staged files.
+- Git commits and pull request titles use Conventional Commits. Husky/commitlint checks commit messages locally and in CI; the pre-commit hook runs lint-staged and the pre-push hook runs `pnpm check`.
 
 ## Coding conventions
 

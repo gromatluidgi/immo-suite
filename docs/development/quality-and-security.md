@@ -33,15 +33,15 @@ Install dependencies with `pnpm install` to install the Husky hooks.
 - `pnpm test:e2e` runs Playwright checks against the three local applications.
 - `pnpm security` audits dependency advisories and scans non-ignored repository files for secrets.
 
-The pre-commit hook runs Biome formatting and lint checks on staged JavaScript, TypeScript, CSS, and JSON files, including `.mjs` and `.cjs`, then Secretlint on staged text files. The commit-msg hook enforces Conventional Commits through commitlint. Scopes are optional; examples include `feat(auth): ...`, `fix(db): ...`, `chore(dev): ...`, and `docs: ...`.
+The pre-commit hook runs Biome formatting and lint checks on staged JavaScript, TypeScript, CSS, and JSON files, including `.mjs` and `.cjs`, then Secretlint on staged text files. The commit-msg hook enforces Conventional Commits through commitlint. Before a push, the pre-push hook runs `pnpm check` (format, lint, type checks, unit tests, and production builds). CI also validates every pull request title with the same commitlint rules. Scopes are optional; examples include `feat(auth): ...`, `fix(db): ...`, `chore(dev): ...`, and `docs: ...`.
 
 Hooks provide quick feedback and can be skipped by Git clients. CI repeats the commit-message check for pushes and pull requests, so repository checks do not rely on local hooks alone.
 
 ## Continuous integration
 
-GitHub Actions runs formatting, lint, type checks, unit tests, production builds, Playwright checks, and database integration tests. Database tests use a fresh Supabase stack on the runner and stop it even when a test fails. The security workflow runs `pnpm security` for pull requests, pushes to `main`, and weekly scans. It also analyzes the workflow definitions with zizmor.
+GitHub Actions runs formatting, lint, type checks, unit tests, production builds, Playwright checks, and database integration tests. Database tests use a fresh Supabase stack on the runner and stop it even when a test fails. The security workflow runs `pnpm security` on pull requests, pushes to `main`, and weekly scans. Gitleaks scans full history on pushes, weekly scans, and pull requests from branches in this repository; fork pull requests still get the working-tree Secretlint scan and are included in the history scan after merge. The workflow also analyzes its definitions with zizmor. CodeQL analyzes JavaScript and TypeScript when the repository is public; GitHub requires Code Security for private repositories, so the job is skipped there by default.
 
-Third-party GitHub Actions are pinned to full commit SHAs. Renovate is configured to update those pins along with the pnpm dependencies.
+Third-party GitHub Actions are pinned to full commit SHAs. Renovate is configured to update those pins along with the pnpm dependencies. Organization-owned repositories need a free Gitleaks license in the `GITLEAKS_LICENSE` Actions secret; personal repositories do not. See the [Gitleaks Action configuration](https://github.com/gitleaks/gitleaks-action#environment-variables) and GitHub's [CodeQL availability](https://docs.github.com/en/code-security/concepts/code-scanning/codeql/codeql-code-scanning).
 
 ## Secrets and local data
 
